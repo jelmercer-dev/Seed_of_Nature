@@ -95,7 +95,6 @@ body {
     border-radius: 20px;
     margin-top: 150px;
 
-    
 }
 
 .settings h1 {
@@ -158,7 +157,7 @@ body {
 #start-btn:hover,
 #setting-btn:hover {
     background-color: #b0b5c7;
-    color: #ffffff; 
+    color: #ffffff;
 }
 .ins {
     min-height: 100vh;
@@ -198,7 +197,7 @@ body {
 }
 .steps a {
     font-family: "Galindo", sans-serif;
-    text-align: left; 
+    text-align: left;
     color:#164e44;
     font-size: 20px;
     margin-bottom: 20px;
@@ -249,5 +248,175 @@ body {
 #play-btn,
 #home-btn:hover {
     background-color: #b0b5c7;
-    color: #ffffff; 
+    color: #ffffff;
 }
+
+
+
+
+.game-page {
+    /* This to make the airplane and obstacles to be positioned relative to the game page container */
+    position: relative;
+}
+
+.background {
+    /* Position to make children elements (airplane and obstacles) to be positioned relative to this container */
+    position: relative;
+    /* To make the extra parts of the upcoming ground with the crop field to be hidden */
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #BFE8F5 0%,
+        #D8F2FA 65%,
+        #EAF8FB 100%
+    );
+
+    height: 100vh;
+    width: 100%;
+}
+
+.airplane,
+.bird,
+.kite,
+.balloon {
+    /* This to make the airplane and obstacles to be positioned relative to the background container */
+    position: absolute;
+    /* To make the images to be on top of the background and clouds*/
+    z-index: 5;
+}
+
+/* Airplane */
+
+.airplane {
+    width: 13%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 10%;
+    top: 45%;
+}
+
+/* Bird */
+
+.bird {
+    width: 4%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 65%;
+    top: 25%;
+}
+
+/* Kite */
+
+.kite {
+    width: 8%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 80%;
+    top: 45%;
+}
+
+/* Balloon */
+
+.balloon {
+    width: 15%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 45%;
+    top: 15%;
+}
+
+/* To make the images to fit their containers (airplane and obstacles) */
+.airplane img,
+.bird img,
+.kite img,
+.balloon img {
+    width: 100%;
+}
+
+
+
+
+/* CLOUD CONTAINER */
+
+.clouds {
+    /* This to make the clouds to be positioned relative to the clouds container */
+    position: absolute;
+    inset: 0;
+    /* To make the parts of the cloud that go beyond the display to be hidden */
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ALL CLOUDS */
+
+.cloud {
+    /* This to make the clouds to be positioned relative to the clouds container */
+    position: absolute;
+    left: 100%;
+    height: auto;
+
+    animation: moveCloud 90s linear infinite;
+}
+
+/* INDIVIDUAL CLOUDS */
+
+.cloud-1 {
+    width: 15%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 10%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: 0s;
+}
+
+.cloud-2 {
+    width: 10%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 25%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -15s;
+}
+
+.cloud-3 {
+    width: 20%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 5%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -30s;
+}
+
+.cloud-4 {
+    width: 12%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 35%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -45s;
+}
+
+.cloud-5 {
+    width: 17%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 18%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -60s;
+}
+
+.cloud-6 {
+    width: 9%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 42%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -75s;
+}
+
+/* ANIMATION */
+
+/* This is to make the clouds to move (horizontally - X axis) */
+
+@keyframes moveCloud {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-120vw);
+    }
+}
+

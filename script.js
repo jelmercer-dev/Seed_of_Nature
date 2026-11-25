@@ -1,0 +1,50 @@
+/* Function added to animate objects*/
+
+/* It takes the object ID to select the specific element, then an array of image paths and a speed value */
+
+function animate(objectID, all_frames, speed_of_animation) {
+    /* It takes the object ID to select the specific element */
+    const image_to_animate = document.getElementById(objectID);
+    /* Frame set to 0 to start the animation from the first image in the array */
+    let frame = 0;
+
+    /* The setInterval function is used to create a loop that updates the image source at the specified speed */
+    return setInterval(() => {
+    /* The source of the image is updated to the current frame in the array */
+    image_to_animate.src = all_frames[frame];
+    /* The frame is incremented to move to the next image in the array, returning to 0 after the last one */
+    frame = (frame + 1) % all_frames.length;
+    }, speed_of_animation);
+}
+
+airplanePics = [
+  "images/airplane/airplane_propeller_1.png",
+  "images/airplane/airplane_propeller_2.png"
+];
+
+birdPics = [
+  "images/bird/bird_wing_down.png",
+  "images/bird/bird_wing_middle.png",
+  "images/bird/bird_wing_up.png",
+  "images/bird/bird_wing_middle.png"
+];
+
+kitePics = [
+  "images/kite/kite_sway_left.png",
+  "images/kite/kite_center.png",
+  "images/kite/kite_sway_right.png",
+  "images/kite/kite_center.png"
+];
+
+balloonPics = [
+  "images/balloon/balloon_sway_left.png",
+  "images/balloon/balloon_center.png",
+  "images/balloon/balloon_sway_right.png",
+  "images/balloon/balloon_center.png"
+];
+
+animate('airplane-home-menu', airplanePics, 150);
+animate('airplane-game', airplanePics, 150);
+animate('bird', birdPics, 200);
+animate('kite', kitePics, 200);
+animate('balloon', balloonPics, 200);
