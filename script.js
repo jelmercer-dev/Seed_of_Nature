@@ -1,5 +1,3 @@
-/* Function added to animate objects*/
-
 /* It takes the object ID to select the specific element, then an array of image paths and a speed value */
 
 function animate(objectID, all_frames, speed_of_animation) {
@@ -43,7 +41,21 @@ balloonPics = [
   "images/balloon/balloon_center.png"
 ];
 
+keyPics = [
+  "images/keys/keys-1.png",
+  "images/keys/keys-2.png"
+];
+
 animate('airplane-game', airplanePics, 150);
+animate('airplane-seeds-instructions', airplanePics, 150);
+
+
 animate('bird', birdPics, 200);
 animate('kite', kitePics, 200);
 animate('balloon', balloonPics, 200);
+
+animate('bird-instructions', birdPics, 200);
+animate('kite-instructions', kitePics, 200);
+animate('balloon-instructions', balloonPics, 200);
+
+animate('keys', keyPics, 200);

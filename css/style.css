@@ -1,13 +1,14 @@
 
+
 body {
-    margin: 0;
-    min-height: 100dvh;
-    position: relative;
-}
-.homepage {
-    /* padding: 200px 5%; */
+    width: 100%;
     height: 100%;
-    margin-top: 380px;
+    margin: 0;
+    overflow: hidden;
+}
+
+.homepage {
+    margin-top: 0;
 }
 
 .homepage,
@@ -15,7 +16,13 @@ body {
 .ins {
     position: relative;
     z-index: 1;
-    min-height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    display: grid;
+    place-items: center;
+    place-content: center;
+    overflow: hidden;
 }
 
 .homepage h1 {
@@ -82,17 +89,13 @@ body {
     cursor: pointer;
 }
 
-.settingspage {
-    min-height: 100vh;
-}
-
 .settings {
     padding: 40px 5%;
     align-items: center;
     align-content: center;
     width: 520px;
     height: 400px;
-    background-color: #f0eee9;
+    background-color: #f0ebe9;
     border: none;
     border-radius: 20px;
     margin-top: 150px;
@@ -158,12 +161,10 @@ body {
 
 #start-btn:hover,
 #setting-btn:hover {
-    background-color: #b0b5c7;
+    background-color: #fcde8a;
     color: #ffffff;
 }
-.ins {
-    min-height: 100vh;
-}
+
 .ins h3 {
     font-family: "Galindo", sans-serif;
     /* text-align: center;  */
@@ -329,6 +330,11 @@ body {
     left: 45%;
     top: 15%;
 }
+
+#bird-instructions, #kite-instructions, #balloon-instructions {
+    width: 25%;
+}
+
 
 /* To make the images to fit their containers (airplane and obstacles) */
 .airplane img,
@@ -497,4 +503,29 @@ body {
     to {
         background-position-x: -70px;
     }
+}
+
+
+#keys {
+    width: 50%;
+}
+
+#airplane-seeds-instructions {
+    width: 50%;
+}
+
+
+
+
+/* Hide all screens by default */
+.homepage,
+.settingspage,
+.ins,
+.game-page {
+    display: none;
+}
+
+/* Show only the active screen - In order for this to work, we must add active to the already existing class element.*/
+.active {
+    display: block;
 }
