@@ -43,7 +43,6 @@ balloonPics = [
   "images/balloon/balloon_center.png"
 ];
 
-animate('airplane-home-menu', airplanePics, 150);
 animate('airplane-game', airplanePics, 150);
 animate('bird', birdPics, 200);
 animate('kite', kitePics, 200);
