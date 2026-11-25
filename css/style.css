@@ -291,7 +291,7 @@ body {
 /* Airplane */
 
 .airplane {
-    width: 13%;
+    width: 10%;
     /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
     left: 10%;
     top: 45%;
