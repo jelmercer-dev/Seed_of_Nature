@@ -457,3 +457,38 @@ body {
         background-position-x: -800px;
     }
 }
+
+
+/* GROUND */
+
+.ground {
+    /* This to make the ground to be positioned relative to its container */
+    position: absolute;
+    /* To make the ground to be at the bottom of its container */
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 10%;
+
+    background-color: #A8D5A2;
+    border-top: 4px solid #75B78A;
+
+    /* Linear infinite animation to make the ground to move horizontally non-stop */
+    animation: moveGround 100ms linear infinite;
+
+    z-index: 3;
+}
+
+/* GROUND ANIMATION */
+
+/* This is to make the ground to move (horizontally - X axis) */
+@keyframes moveGround {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -70px;
+    }
+}
