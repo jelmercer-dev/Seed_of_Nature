@@ -10,6 +10,25 @@
     <link rel="icon" type="image/png" href="./images/airplane/airplane_propeller_1.png">
   </head>
   <body>
+    <div class="background">
+            <div class="clouds">
+                <img src="images/background/cloud.png" class="cloud cloud-1" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-2" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-3" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-4" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-5" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-6" alt="Cloud">
+            </div>
+            <div class="hills"></div> <!-- The whole logic to run the picture is in CSS -->
+            <div class="ground"></div> <!-- This is used to create the ground through CSS -->
+
+            <!-- Used during the victory display -->
+            <div class="seed"></div>
+            <div class="crop-field" id="cropField">
+                <div class="crop-plants" id="cropPlants"></div>
+            </div>
+        </div>
+    <main>
     <section class = "homepage">
         <h1>Seed of Nature</h1>
         <div class = "home-button">
@@ -63,24 +82,6 @@
         </div>
     </section>
     <section class="game-page">
-        <div class="background">
-            <div class="clouds">
-                <img src="images/background/cloud.png" class="cloud cloud-1" alt="Cloud">
-                <img src="images/background/cloud.png" class="cloud cloud-2" alt="Cloud">
-                <img src="images/background/cloud.png" class="cloud cloud-3" alt="Cloud">
-                <img src="images/background/cloud.png" class="cloud cloud-4" alt="Cloud">
-                <img src="images/background/cloud.png" class="cloud cloud-5" alt="Cloud">
-                <img src="images/background/cloud.png" class="cloud cloud-6" alt="Cloud">
-            </div>
-            <div class="hills"></div> <!-- The whole logic to run the picture is in CSS -->
-            <div class="ground"></div> <!-- This is used to create the ground through CSS -->
-
-            <!-- Used during the victory display -->
-            <div class="seed"></div>
-            <div class="crop-field" id="cropField">
-                <div class="crop-plants" id="cropPlants"></div>
-            </div>
-        </div>
 
         <div class="airplane">
             <img id="airplane-game" alt="Airplane">
@@ -98,5 +99,6 @@
             <img id="balloon" alt="Hot air balloon">
         </div>
         </section>
+        </main>
   </body>
 </html>
