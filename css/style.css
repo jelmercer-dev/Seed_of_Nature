@@ -198,12 +198,10 @@ body {
 
 
 }
-.steps a {
-    font-family: "Galindo", sans-serif;
-    text-align: left;
-    color:#164e44;
-    font-size: 20px;
-    margin-bottom: 20px;
+.obstacles-instructions img{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .steps img {
