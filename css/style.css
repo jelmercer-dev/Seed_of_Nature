@@ -27,16 +27,16 @@ body {
 
 .homepage h1 {
     font-family: "Galindo", sans-serif;
-    font-size: clamp(55px, 8vw, 130px);
+    font-size: clamp(3.4375rem, 8vw, 8.125rem);
     color: #164e44;
 }
 
 .home {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 70px auto auto ;
-    column-gap: 30px;
-    row-gap: 20px;
+    grid-template-rows: 4.375rem auto auto;
+    column-gap: 1.875rem;
+    row-gap: 1.25rem;
     align-items: center;
 }
 
@@ -50,7 +50,7 @@ body {
 
 .home-img img {
     width: 100%;
-    max-width: 600px;
+    max-width: 37.5rem;
     height: auto;
 }
 
@@ -62,7 +62,7 @@ body {
 
 .home-content p {
     font-family: "Galindo", sans-serif;
-    font-size: 28px;
+    font-size: 1.75rem;
     font-weight: bold;
     color: #164e44;
     line-height: 1.1;
@@ -74,7 +74,7 @@ body {
     display: flex;
     justify-content: center;
     align-self: start;
-    gap: 20px;
+    gap: 1.25rem;
     margin: 0;
 }
 
@@ -90,21 +90,22 @@ body {
 }
 
 .settings {
-    padding: 40px 5%;
+    padding: 2.5rem 5%;
     align-items: center;
     align-content: center;
-    width: 520px;
-    height: 400px;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 25rem;
     background-color: #f0ebe9;
     border: none;
-    border-radius: 20px;
-    margin-top: 150px;
+    border-radius: 1.25rem;
+    margin-top: 9.375rem;
 
 }
 
 .settings h1 {
     font-family: "Galindo", sans-serif;
-    font-size: clamp(55px, 8vw, 46px);
+    font-size: clamp(2rem, 5vw, 3.4375rem);
     color: #164e44;
     text-align: center;
     margin-top: auto;
@@ -116,15 +117,15 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 25px;
+    font-size: 1.5625rem;
     font-weight: bold;
 }
 
 .volume-control {
     display: flex;
     align-items: center;
-    gap: 15px;
-    margin-top: 25px;
+    gap: 0.9375rem;
+    margin-top: 1.5625rem;
 }
 
 #volume {
@@ -136,27 +137,27 @@ body {
 .volume-control button {
     background: none;
     border: none;
-    font-size: 28px;
+    font-size: 1.75rem;
     cursor: pointer;
 }
 
 .set-button {
     display: flex;
     justify-content: center;
-    margin-top: 50px;
+    margin-top: 3.125rem;
+    width: 100%;
+
 }
 
 .set-button button {
-    width: 520px;
-    height: 60px;
+    width: 100%;
+    min-height: 3.75rem;
     background-color: #ffd35a;
     border: none;
-    border-radius: 20px;
+    border-radius: 1.25rem;
     color: #164e44;
     font-weight: bold;
-    font-size: 20px;
-    /* margin: 0 0 30px; */
-
+    font-size: 1.25rem;
 }
 
 #start-btn:hover,
@@ -165,88 +166,110 @@ body {
     color: #ffffff;
 }
 
-.ins h3 {
+.ins h1 {
     font-family: "Galindo", sans-serif;
-    /* text-align: center;  */
     color:#164e44;
-    font-size: 46px;
+    font-size: clamp(2rem, 4vw, 2.875rem);
 }
 
 .steps h2 {
     font-family: "Galindo", sans-serif;
     color:#164e44;
-    font-size: 20px;
+    font-size: 1.25rem;
+}
 
+#keys,
+.obstacles-instructions,
+#airplane-seeds-instructions {
+    height: 12.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    max-width: 100%;
+}
+.steps h3 {
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+    font-size: 1.125rem;
+    margin-top: 0.625rem;
+    margin-bottom: 0.3125rem;
+    text-align: center;
+}
+
+.steps p {
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.4;
+    margin-top: 0.625rem;
 }
 
 .steps {
     display: flex;
     justify-content: center;
-    gap: 80px;
+    gap: clamp(1rem, 5vw, 5rem);
     flex-wrap: wrap;
+    width: 90vw;
 }
 
-.steps div {
+.steps > div {
     display: flex;
     flex-direction: column;
     background-color: #f6f5f4;
-    width: 300px;
-    height: 420px;
-    padding: 70px;
+    width: 28%;
+    min-height: 26.25rem;
+    padding: 0.625rem;
     box-sizing: border-box;
-    border-radius: 15px;
-
-
+    border-radius: 0.9375rem;
+    align-items: center;
 }
-.obstacles-instructions img{
+
+.steps .obstacles-instructions {
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.steps img {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     width: 100%;
-    object-fit: cover;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    height: auto;
+    height: 12.5rem;
+    gap: 5%;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
 }
 
-.steps p {
-    font-family: "Galindo", sans-serif;
-    color:#164e44;
-    font-size: 16px;
-    text-align: center;
-    line-height: 1.4;
+.steps .obstacles-instructions img {
+    width: 25%;
+    height: 4.375rem;
+    object-fit: contain;
+    margin: 0;
 }
-
-.steps h3 {
-    font-family: "Galindo", sans-serif;
-    color:#164e44;
-    font-size: 18px;
-    margin-top: 2px;
-    margin-bottom: 5px;
-    text-align: center;
-
+.step-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 5%;
+    box-sizing: border-box;
+    margin-top: 1.875rem;
 }
 
 .step-button button {
     font-family: "Galindo", sans-serif;
-    width: 220px;
-    height: 50px;
+    width: 25%;
+    max-width: 13.75rem;
+    min-height: 3.125rem;
     background-color: #ffd35a;
     border: none;
-    border-radius: 20px;
+    border-radius: 1.25rem;
     color: #164e44;
     font-weight: bold;
-    font-size: 18px;
-    margin-top: 30px;
-    display: block;
-    margin-left: auto;
+    font-size: 1.125rem;
+    margin-top: 1.875rem;
+    cursor: pointer;
 
 }
 
-#play-btn,
+#play-btn:hover,
 #home-btn:hover {
     background-color: #b0b5c7;
     color: #ffffff;
