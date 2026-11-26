@@ -62,3 +62,69 @@ animate('kite-instructions', kitePics, 200);
 animate('balloon-instructions', balloonPics, 200);
 
 animate('keys', keyPics, 500);
+
+
+
+
+
+/* BUTTONS FUNCTIONALITIES */
+
+/* SELECTION OF BUTTONS */
+
+const start_game_button = document.querySelector("#start-btn");
+const settings_button = document.querySelector("#setting-btn");
+const start_game_settings_button = document.querySelector("#start-btn-settings");
+const back_home_button = document.querySelector("#home-btn");
+const play_button = document.querySelector("#play-btn")
+
+/* SELECTION OF SCREENS */
+
+const game = document.querySelector("#game-screen");
+const instructions = document.querySelector("#instructions");
+const home_page = document.querySelector("#homepage");
+const setting = document.querySelector("#settingspage");
+
+/* HOME -> START GAME -> OPENS INSTRUCTIONS */
+
+start_game_button.addEventListener("click", function() {
+  home_page.classList.remove("active");
+  home_page.classList.add("inactive");
+  instructions.classList.remove("inactive");
+  instructions.classList.add("active");
+});
+
+/* HOME -> SETTINGS */
+
+settings_button.addEventListener("click", function() {
+  home_page.classList.remove("active");
+  home_page.classList.add("inactive");
+  setting.classList.remove("inactive");
+  setting.classList.add("active");
+});
+
+/* SETTINGS -> START GAME */
+
+start_game_settings_button.addEventListener("click", function() {
+  setting.classList.remove("active");
+  setting.classList.add("inactive");
+  game.classList.remove("inactive");
+  game.classList.add("active");
+});
+
+/* INSTRUCTIONS -> GO BACK TO HOME PAGE */
+
+back_home_button.addEventListener("click", function() {
+  instructions.classList.remove("active");
+  instructions.classList.add("inactive");
+  home_page.classList.remove("inactive");
+  home_page.classList.add("active");
+});
+
+/* INSTRUCTIONS -> PLAY */
+
+play_button.addEventListener("click", function() {
+  instructions.classList.remove("active");
+  instructions.classList.add("inactive");
+  game.classList.remove("inactive");
+  game.classList.add("active");
+});
