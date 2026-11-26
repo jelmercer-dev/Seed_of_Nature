@@ -1,10 +1,44 @@
+/* GENERAL RULES */
 
+ /* Hide screen that have this class */
+.inactive {
+    display: none;
+}
+
+/* Shows the screen that has this class */
+.active {
+    display: block;
+}
 
 body {
     width: 100%;
     height: 100%;
     overflow: hidden;
 }
+
+.background {
+    /* Background fills the entire game container */
+    position: fixed;
+    /* Inset 0 makes this cover the entire screen */
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    /* To make the extra parts of the upcoming ground with the crop field to be hidden */
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #BFE8F5 0%,
+        #D8F2FA 65%,
+        #EAF8FB 100%
+    );
+
+    z-index: -1;
+}
+
+/* HOME PAGE RULES */
 
 .homepage {
     margin-top: 0;
@@ -18,7 +52,6 @@ body {
     height: 100dvh;
     box-sizing: border-box;
 
-    display: grid;
     place-items: center;
     place-content: center;
     overflow: hidden;
@@ -87,6 +120,8 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+
+/* SETTINGS PAGE RULES */
 
 .settings {
     padding: 2.5rem 5%;
@@ -163,6 +198,8 @@ body {
     background-color: #fcde8a;
     color: #ffffff;
 }
+
+/* INSTRUCTIONS PAGE RULES */
 
 .ins h1 {
     font-family: "Galindo", sans-serif;
@@ -273,7 +310,11 @@ body {
     color: #ffffff;
 }
 
+#bird-instructions, #kite-instructions, #balloon-instructions {
+    width: 25%;
+}
 
+/* GAME PAGE RULES */
 
 .game-screen {
     position: relative;
@@ -281,8 +322,6 @@ body {
     height: 100dvh;
     overflow: hidden;
 }
-
-
 
 .game-box {
     position: absolute;
@@ -302,28 +341,6 @@ body {
     z-index: 1;
 
     border: black;
-}
-
-.background {
-    /* Background fills the entire game container */
-    position: fixed;
-    /* Inset 0 makes this cover the entire screen */
-    inset: 0;
-
-    width: 100%;
-    height: 100dvh;
-
-    /* To make the extra parts of the upcoming ground with the crop field to be hidden */
-    overflow: hidden;
-
-    background: linear-gradient(
-        to bottom,
-        #BFE8F5 0%,
-        #D8F2FA 65%,
-        #EAF8FB 100%
-    );
-
-    z-index: -1;
 }
 
 .airplane,
@@ -372,11 +389,6 @@ body {
     top: 15%;
 }
 
-#bird-instructions, #kite-instructions, #balloon-instructions {
-    width: 25%;
-}
-
-
 /* To make the images to fit their containers (airplane and obstacles) */
 .airplane img,
 .bird img,
@@ -384,8 +396,6 @@ body {
 .balloon img {
     width: 100%;
 }
-
-
 
 
 /* CLOUD CONTAINER */
@@ -461,8 +471,6 @@ body {
     animation-delay: -75s;
 }
 
-/* ANIMATION */
-
 /* This is to make the clouds to move (horizontally - X axis) */
 
 @keyframes moveCloud {
@@ -497,8 +505,6 @@ body {
 
     z-index: 2;
 }
-
-/* HILLS ANIMATION */
 
 /* This is to make the hills to move (horizontally - X axis) */
 @keyframes moveHills {
@@ -546,27 +552,3 @@ body {
     }
 }
 
-
-#keys {
-    width: 50%;
-}
-
-#airplane-seeds-instructions {
-    width: 50%;
-}
-
-
-
-
-/* Hide all screens by default */
-.homepage,
-.settingspage,
-.ins,
-.game-screen {
-    display: none;
-}
-
-/* Show only the active screen - In order for this to work, we must add active to the already existing class element.*/
-.active {
-    display: block;
-}
