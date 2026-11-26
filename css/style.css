@@ -3,7 +3,6 @@
 body {
     width: 100%;
     height: 100%;
-    margin: 0;
     overflow: hidden;
 }
 
@@ -276,20 +275,44 @@ body {
 
 
 
-
-.game-page {
-    /* This to make the airplane and obstacles to be positioned relative to the game page container */
+.game-screen {
     position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+
+
+.game-box {
+    position: absolute;
+
+    /* Center the game in the browser */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    /* Responsive game dimensions */
+    width: min(100vw, calc(100dvh * 16 / 9));
+    aspect-ratio: 16 / 9;
+
+    /* Hide anything outside the game */
+    overflow: hidden;
+
     z-index: 1;
-    width: 100%;
-    height: 100vh;
+
+    border: black;
 }
 
 .background {
-    /* Fixed to make the background to stay in place while the airplane and obstacles move */
+    /* Background fills the entire game container */
     position: fixed;
     /* Inset 0 makes this cover the entire screen */
     inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
     /* To make the extra parts of the upcoming ground with the crop field to be hidden */
     overflow: hidden;
 
@@ -300,8 +323,6 @@ body {
         #EAF8FB 100%
     );
 
-    height: 100vh;
-    width: 100%;
     z-index: -1;
 }
 
@@ -541,7 +562,7 @@ body {
 .homepage,
 .settingspage,
 .ins,
-.game-page {
+.game-screen {
     display: none;
 }
 
