@@ -61,4 +61,4 @@ animate('bird-instructions', birdPics, 200);
 animate('kite-instructions', kitePics, 200);
 animate('balloon-instructions', balloonPics, 200);
 
-animate('keys', keyPics, 200);
+animate('keys', keyPics, 500);
