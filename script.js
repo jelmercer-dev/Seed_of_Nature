@@ -6,12 +6,15 @@ function animate(objectID, all_frames, speed_of_animation) {
     /* Frame set to 0 to start the animation from the first image in the array */
     let frame = 0;
 
+    /* This is also outside of the return to fix the issue that when the page is reloaded, for a moment the images are not available */
+    image_to_animate.src = all_frames[frame];
+
     /* The setInterval function is used to create a loop that updates the image source at the specified speed */
     return setInterval(() => {
-    /* The source of the image is updated to the current frame in the array */
-    image_to_animate.src = all_frames[frame];
     /* The frame is incremented to move to the next image in the array, returning to 0 after the last one */
     frame = (frame + 1) % all_frames.length;
+    /* The source of the image is updated to the current frame in the array */
+    image_to_animate.src = all_frames[frame];
     }, speed_of_animation);
 }
 
