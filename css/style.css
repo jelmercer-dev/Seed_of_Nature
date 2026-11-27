@@ -540,8 +540,6 @@ body {
     z-index: 3;
 }
 
-/* GROUND ANIMATION */
-
 /* This is to make the ground to move (horizontally - X axis) */
 @keyframes moveGround {
     from {
