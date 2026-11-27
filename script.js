@@ -73,7 +73,7 @@ animate('keys', keyPics, 500);
 
 const start_game_button = document.querySelector("#start-btn");
 const settings_button = document.querySelector("#setting-btn");
-const start_game_settings_button = document.querySelector("#start-btn-settings");
+const go_back_settings_button = document.querySelector("#home-btn-settings");
 const back_home_button = document.querySelector("#home-btn");
 const play_button = document.querySelector("#play-btn")
 
@@ -102,13 +102,13 @@ settings_button.addEventListener("click", function() {
   setting.classList.add("active");
 });
 
-/* SETTINGS -> START GAME */
+/* SETTINGS -> HOME */
 
-start_game_settings_button.addEventListener("click", function() {
+go_back_settings_button.addEventListener("click", function() {
   setting.classList.remove("active");
   setting.classList.add("inactive");
-  game.classList.remove("inactive");
-  game.classList.add("active");
+  home_page.classList.remove("inactive");
+  home_page.classList.add("active");
 });
 
 /* INSTRUCTIONS -> GO BACK TO HOME PAGE */
