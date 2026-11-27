@@ -194,8 +194,9 @@ body {
 }
 
 #start-btn:hover,
+#home-btn-settings:hover,
 #setting-btn:hover {
-    background-color: #fcde8a;
+    background-color: #b0b5c7;
     color: #ffffff;
 }
 
