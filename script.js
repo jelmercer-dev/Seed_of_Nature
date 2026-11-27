@@ -76,6 +76,7 @@ const settings_button = document.querySelector("#setting-btn");
 const go_back_settings_button = document.querySelector("#home-btn-settings");
 const back_home_button = document.querySelector("#home-btn");
 const play_button = document.querySelector("#play-btn")
+const start_home_button = document.querySelector("#start-home-btn")
 
 /* SELECTION OF SCREENS */
 
@@ -83,6 +84,16 @@ const game = document.querySelector("#game-screen");
 const instructions = document.querySelector("#instructions");
 const home_page = document.querySelector("#homepage");
 const setting = document.querySelector("#settingspage");
+const start_home = document.querySelector("#start-home-page");
+
+/* FIRST -> HOME */
+
+start_home_button.addEventListener("click", function() {
+  start_home.classList.remove("active");
+  start_home.classList.add("inactive");
+  home_page.classList.remove("inactive");
+  home_page.classList.add("active");
+});
 
 /* HOME -> START GAME -> OPENS INSTRUCTIONS */
 
