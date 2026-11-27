@@ -63,7 +63,10 @@ animate('balloon-instructions', balloonPics, 200);
 
 animate('keys', keyPics, 500);
 
-
+// Audio
+const bgMusic = new Audio("music/bgm.mp3")
+bgMusic.loop = true;
+bgMusic.volume = 0.5;
 
 
 
@@ -73,6 +76,9 @@ animate('keys', keyPics, 500);
 
 const start_game_button = document.querySelector("#start-btn");
 const settings_button = document.querySelector("#setting-btn");
+const volume_slider = document.querySelector('#volume');
+const mute_btn = document.querySelector('#mute-btn');
+const max_btn = document.querySelector('#max-btn');
 const go_back_settings_button = document.querySelector("#home-btn-settings");
 const back_home_button = document.querySelector("#home-btn");
 const play_button = document.querySelector("#play-btn")
@@ -93,6 +99,7 @@ start_home_button.addEventListener("click", function() {
   start_home.classList.add("inactive");
   home_page.classList.remove("inactive");
   home_page.classList.add("active");
+  bgMusic.play();
 });
 
 /* HOME -> START GAME -> OPENS INSTRUCTIONS */
@@ -113,6 +120,21 @@ settings_button.addEventListener("click", function() {
   setting.classList.add("active");
 });
 
+// Audio Manipulation
+mute_btn.addEventListener("click", function() {
+  bgMusic.volume = 0;
+  volume_slider.value = 0;
+})
+
+max_btn.addEventListener("click", function() {
+  bgMusic.volume = 1;
+  volume_slider.value = 100;
+})
+
+volume_slider.addEventListener("input", function() {
+  bgMusic.volume = volume_slider.value / 100;
+})
+
 /* SETTINGS -> HOME */
 
 go_back_settings_button.addEventListener("click", function() {
@@ -121,6 +143,8 @@ go_back_settings_button.addEventListener("click", function() {
   home_page.classList.remove("inactive");
   home_page.classList.add("active");
 });
+
+
 
 /* INSTRUCTIONS -> GO BACK TO HOME PAGE */
 
