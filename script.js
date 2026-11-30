@@ -163,3 +163,89 @@ play_button.addEventListener("click", function() {
   game.classList.remove("inactive");
   game.classList.add("active");
 });
+
+// Gameplay
+
+const airplane = document.querySelector(".airplane");
+
+// Key Manipulation and game vars
+
+const speed = 1.2;
+const minY = 80;
+const maxY = 0;
+let planeY = 45;
+
+const keys = {
+  up: false,
+  down: false
+}
+
+function keyHit(e,isDown) {
+  switch(e.key) {
+    case "ArrowUp":
+    case "W":
+    case "w":
+      keys.up = isDown;
+      e.preventDefault();
+      break;
+
+    case "ArrowDown":
+    case "S":
+    case "s":
+      keys.down = isDown;
+      e.preventDefault();
+      break;
+  }
+}
+
+document.addEventListener("keydown", (e) => keyHit(e, true));
+document.addEventListener("keyup", (e) => keyHit(e, false));
+window.addEventListener("blur", () => {
+  keys.up = false;
+  keys.down = false;
+})
+
+// Frame manipulation and game engine
+const target_ms = 1000 / 60;
+let last_time = null;
+
+function updatePlane(dt) {
+
+  if(keys.up && !keys.down) {
+    planeY -= speed * dt
+  }
+
+  else if (keys.down && !keys.up) {
+    planeY += speed * dt
+  }
+
+  if (planeY <= maxY) {
+    planeY = maxY;
+  }
+
+  else if (planeY >= minY) {
+    planeY = minY;
+  }
+
+  airplane.style.top = planeY + "%";
+}
+
+function gameloop(currentTime) {
+
+  if(last_time === null) {
+    last_time = currentTime;
+  }
+
+  let dt = (currentTime - last_time) / target_ms;
+  dt = Math.min(dt,3)
+
+  last_time = currentTime
+
+  if(game.classList.contains("active")){
+      updatePlane(dt);
+  }
+
+  requestAnimationFrame(gameloop)
+}
+
+requestAnimationFrame(gameloop)
