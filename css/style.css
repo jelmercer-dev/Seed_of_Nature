@@ -551,3 +551,21 @@ body {
     }
 }
 
+/* PLAYER LIVES */
+
+.lives {
+    position: absolute;
+    top: 3%;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    z-index: 20;
+    /* To make the hearts to be unclickable */
+    pointer-events: none;
+}
+
+.heart {
+    width: clamp(25px, 3.5vw, 50px); /* Min, preferred, max width */
+}
