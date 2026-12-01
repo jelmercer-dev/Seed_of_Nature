@@ -551,6 +551,72 @@ body {
     }
 }
 
+/* CROP FIELD */
+
+/* This is just a copy of ground that will be used to make the crop appear */
+.crop-field {
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+
+    width: 100%;
+    height: 10%;
+
+    background-color: #A8D5A2;
+    border-top: 4px solid #75B78A;
+
+    z-index: 4;
+}
+
+/* BROWN SOIL */
+
+/* After to create a new element inside the crop field only using CSS */
+.crop-field::after {
+    content: ""; /* This is necessary to make the element appear on screen */
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+
+    width: 80%;
+    height: 90%;
+
+    background-color: #B98C63;
+
+    border-radius: 100% 0 0 0; /* This makes only the left top corner rounded */
+
+    /* This to create the lines to make the brown area seem like a crop */
+    background-image: repeating-linear-gradient(
+        0deg, /* This is to make the lines to be vertical (0 degrees) */
+        /* Everything that comes now is to make the lines transparent, then brown, then darker brown, then transparent/faded again */
+        transparent 0px,
+        transparent 18px,
+        #956B4C 20px,
+        transparent 23px
+    );
+}
+
+/* CROP FIELD ARRIVAL */
+
+.crop-field.arrive {
+    animation: fieldArrives 4s linear forwards;
+}
+
+@keyframes fieldArrives {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: 0;
+    }
+}
+
+#testVictory {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
 /* PLAYER LIVES */
 
 .lives {

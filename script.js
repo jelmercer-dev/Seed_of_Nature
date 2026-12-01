@@ -128,3 +128,14 @@ play_button.addEventListener("click", function() {
   game.classList.remove("inactive");
   game.classList.add("active");
 });
+
+
+
+/* TEST VICTORY BUTTON */
+
+const testVictory = document.getElementById("testVictory");
+const cropField = document.getElementById("cropField");
+
+testVictory.addEventListener("click", function () {
+    cropField.classList.add("arrive");
+});
