@@ -46,7 +46,8 @@ body {
 
 .homepage,
 .settingspage,
-.ins {
+.ins,
+.victory-screen {
     position: relative;
     z-index: 1;
     height: 100dvh;
@@ -57,7 +58,8 @@ body {
     overflow: hidden;
 }
 
-.homepage h1 {
+.homepage h1,
+.victory-screen h1 {
     font-family: "Galindo", sans-serif;
     font-size: clamp(3.4375rem, 8vw, 8.125rem);
     color: #164e44;
@@ -193,9 +195,8 @@ body {
     font-size: 1.25rem;
 }
 
-#start-btn:hover,
-#home-btn-settings:hover,
-#setting-btn:hover {
+.home-button button:hover,
+#home-btn-settings:hover {
     background-color: #b0b5c7;
     color: #ffffff;
 }
@@ -656,6 +657,110 @@ body {
     right: 20px;
 }
 
+#testVictoryScreen {
+    position: fixed;
+    top: 140px;
+    right: 20px;
+}
+
+/* VICTORY SCREEN */
+
+.victory-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    z-index: 20;
+}
+
+.crop-plants {
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+
+    width: 80%;
+    height: 90%;
+
+    z-index: 5;
+}
+
+.plant {
+    position: absolute;
+
+    width: 9%;
+    height: auto;
+
+    /* This is to make the plants to be hidden until the right moment */
+    transform: scale(0);
+    /* This is to make the plants to grow from the bottom center. It selects the exact area where the transformation should happen */
+    transform-origin: bottom center;
+}
+
+.plant-1 {
+    left: 3%;
+    bottom: 5%;
+}
+
+.plant-2 {
+    left: 15%;
+    bottom: 20%;
+}
+
+.plant-3 {
+    left: 27%;
+    bottom: 10%;
+}
+
+.plant-4 {
+    left: 39%;
+    bottom: 35%;
+}
+
+.plant-5 {
+    left: 51%;
+    bottom: 15%;
+}
+
+.plant-6 {
+    left: 63%;
+    bottom: 40%;
+}
+
+.plant-7 {
+    left: 75%;
+    bottom: 20%;
+}
+
+.plant-8 {
+    left: 87%;
+    bottom: 35%;
+}
+
+/* This will be used with JS to change the crop-plants class to grow and then the animation will run to make the plants grow */
+.crop-plants.grow .plant {
+    animation: growPlant 2s ease-out forwards;
+}
+
+@keyframes growPlant {
+    from {
+        /* This takes the original code that forces the plant to be hidden */
+        transform: scale(0);
+    }
+
+    to {
+        /* This is to make the plants to grow to their original size. 1=100% */
+        transform: scale(1);
+    }
+}
+
+/* This is to make the hills and ground to stop moving when the game is over. It uses classes that are changed using JS*/
+.background.stopped .hills,
+.background.stopped .ground {
+    animation-play-state: paused;
+}
 
 /* PLAYER LIVES */
 
