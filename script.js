@@ -129,8 +129,6 @@ play_button.addEventListener("click", function() {
   game.classList.add("active");
 });
 
-
-
 /* TEST VICTORY BUTTON */
 
 const testVictory = document.getElementById("testVictory");
@@ -138,4 +136,13 @@ const cropField = document.getElementById("cropField");
 
 testVictory.addEventListener("click", function () {
     cropField.classList.add("arrive");
+});
+
+/* TEST DROP SEED BUTTON */
+
+const testSeed = document.getElementById("testSeed");
+const seed = document.getElementById("seed");
+
+testSeed.addEventListener("click", function () {
+    seed.classList.add("falling");
 });

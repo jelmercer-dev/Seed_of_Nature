@@ -340,8 +340,6 @@ body {
     overflow: hidden;
 
     z-index: 1;
-
-    border: black;
 }
 
 .airplane,
@@ -611,11 +609,53 @@ body {
     }
 }
 
+/* SEED */
+
+#seed {
+    position: absolute;
+    width: 2vw;
+    height: auto;
+
+    left: 20%;
+    top: 80%;
+
+    /* This is to make the seed to be hidden until the right moment */
+    visibility: hidden;
+    z-index: 15;
+}
+
+/* This will be used with JS to change the seed class to falling and then the animation will run to make the seed fall down to the crop field */
+#seed.falling {
+    visibility: visible;
+    animation: dropSeed 2s ease-in forwards;
+}
+
+@keyframes dropSeed {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(45vh);
+        opacity: 0;
+    }
+}
+
+/* BUTTONS TO TEST THE CROP FIELD AND SEED */
+
 #testVictory {
     position: fixed;
     top: 20px;
     right: 20px;
 }
+
+#testSeed {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+}
+
 
 /* PLAYER LIVES */
 

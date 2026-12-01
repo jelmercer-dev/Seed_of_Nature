@@ -23,7 +23,6 @@
             <div class="ground"></div> <!-- This is used to create the ground through CSS -->
 
             <!-- Used during the victory display -->
-            <div class="seed"></div>
             <div class="crop-field" id="cropField">
                 <div class="crop-plants" id="cropPlants"></div>
             </div>
@@ -88,6 +87,8 @@
             <div class="game-box">
                 <div class="airplane">
                     <img id="airplane-game" alt="Airplane">
+
+                    <img src="images/seed/seed.png" id="seed" alt="Seed"> <!-- This positioned inside the airplane to use the airplane position to position the seed -->
                 </div>
                 <div class="bird">
                     <img id="bird" alt="Bird">
@@ -104,6 +105,7 @@
                     <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
                 </div>
                 <button id="testVictory">Test Crop Field</button>
+                <button id="testSeed">Drop Seed</button>
             </div>
         </section>
     </main>
