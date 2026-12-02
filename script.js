@@ -167,17 +167,44 @@ play_button.addEventListener("click", function() {
 // Gameplay
 
 const airplane = document.querySelector(".airplane");
+const kite = document.querySelector(".kite");
+const bird = document.querySelector(".bird")
+const balloon = document.querySelector(".balloon");
 
 // Key Manipulation and game vars
 
-const speed = 1.2;
-const minY = 80;
-const maxY = 0;
+const speed = 0.8;
+const kiteSpeed = 0.5;
+const birdSpeed = 0.5;
+const balloonSpeed = 0.3;
+
+
+const bottomY = 80;
+const topY = 0;
+const leftX = topY;
+const rightX = bottomY;
+
+let planeX = 4 
 let planeY = 45;
+
+
+let kiteY = 100;
+kite.style.left = planeX + "%";
+let isKiteMoving = false;
+
+let birdX = 100;
+let isBirdMoving = false;
+
+let balloonX = 100;
+let isBalloonMoving = false;
+
+let firstWave = true;
 
 const keys = {
   up: false,
-  down: false
+  down: false,
+  left: false,
+  right: false
 }
 
 function keyHit(e,isDown) {
@@ -195,6 +222,20 @@ function keyHit(e,isDown) {
       keys.down = isDown;
       e.preventDefault();
       break;
+
+    case "ArrowLeft":
+    case "A":
+    case "a":
+      keys.left = isDown;
+      e.preventDefault();
+      break;
+
+    case "ArrowRight":
+    case "D":
+    case "d":
+      keys.right = isDown;
+      e.preventDefault();
+      break;
   }
 }
 
@@ -204,6 +245,44 @@ window.addEventListener("blur", () => {
   keys.up = false;
   keys.down = false;
 })
+
+// Waves
+
+function wave1(dt) {
+
+  isBirdMoving = true
+
+  if(isBirdMoving === true){
+    birdX -= birdSpeed * dt;
+    if(birdX < leftX) {
+      isBirdMoving = false;
+  }
+  }
+  
+  if(isBirdMoving === false) {
+    if(isKiteMoving === false){
+      kite.style.left = planeX + "%";
+      isKiteMoving = true;
+    }
+    if(isKiteMoving === true){
+      kiteY -= kiteSpeed * dt;
+    }
+
+    if(kiteY < topY - 20) {
+      isKiteMoving = false;
+  }
+}
+
+  if(isBirdMoving === false && isKiteMoving === false) {
+    if(isBalloonMoving === false){
+      balloonX -= balloonSpeed * dt;
+    }
+    
+    if(balloonX < leftX) {
+      isBalloonMoving = false;
+    }
+  }
+}
 
 // Frame manipulation and game engine
 const target_ms = 1000 / 60;
@@ -215,23 +294,49 @@ function updatePlane(dt) {
     planeY -= speed * dt
   }
 
-  else if (keys.down && !keys.up) {
+  if (keys.down && !keys.up) {
     planeY += speed * dt
   }
 
-  if (planeY <= maxY) {
-    planeY = maxY;
+  if (keys.left && !keys.right) {
+    planeX -= speed * dt
   }
 
-  else if (planeY >= minY) {
-    planeY = minY;
+  if (keys.right && !keys.left) {
+    planeX += speed * dt
   }
+
+  if (planeY <= topY) {
+    planeY = topY;
+  }
+
+  if (planeY >= bottomY) {
+    planeY = bottomY;
+  }
+
+  if (planeX <= topY) {
+    planeX = topY;
+  }
+
+  if (planeX >= bottomY) {
+    planeX = bottomY;
+  }
+
+  if(firstWave === true) {
+    wave1(dt);
+  }
+
 
   airplane.style.top = planeY + "%";
+  airplane.style.left = planeX + "%";
+  kite.style.top = kiteY + "%";
+  bird.style.left = birdX + "%";
+  balloon.style.left = balloonX + "%";
+  
 }
 
 function gameloop(currentTime) {
-
+  
   if(last_time === null) {
     last_time = currentTime;
   }
@@ -244,6 +349,8 @@ function gameloop(currentTime) {
   if(game.classList.contains("active")){
       updatePlane(dt);
   }
+
+  
 
   requestAnimationFrame(gameloop)
 }
