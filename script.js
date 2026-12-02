@@ -207,6 +207,39 @@ testVictoryScreen.addEventListener("click", showVictory);
 // Gameplay
 
 const airplane = document.querySelector(".airplane");
+const obstacles = document.querySelectorAll(".bird, .kite, .balloon");
+const lives = document.querySelectorAll(".life");
+
+let heartsRemaining = lives.length;
+
+function checkCollisions() {
+  const airplaneRect = airplane.getBoundingClientRect();
+
+  for (const obstacle of obstacles) {
+    if (obstacle.dataset.hit === "true") {
+      continue;
+    }
+
+    const obstacleRect = obstacle.getBoundingClientRect();
+    if (
+      airplaneRect.left < obstacleRect.right &&
+      airplaneRect.right > obstacleRect.left &&
+      airplaneRect.top < obstacleRect.bottom &&
+      airplaneRect.bottom > obstacleRect.top
+    ) {
+      obstacle.dataset.hit = "true";
+
+      if (heartsRemaining > 0) {
+        const life = lives[lives.length - heartsRemaining];
+        life.querySelector(".heart-red").classList.replace("active", "inactive");
+        life.querySelector(".heart-grey").classList.replace("inactive", "active");
+        heartsRemaining--;
+      }
+
+      break;
+    }
+  }
+}
 
 // Key Manipulation and game vars
 
@@ -257,7 +290,7 @@ function updatePlane(dt) {
 
   else if (keys.down && !keys.up) {
     planeY += speed * dt
-  }
+  } 
 
   if (planeY <= maxY) {
     planeY = maxY;
@@ -283,6 +316,7 @@ function gameloop(currentTime) {
 
   if(game.classList.contains("active")){
       updatePlane(dt);
+      checkCollisions();
   }
 
   requestAnimationFrame(gameloop)

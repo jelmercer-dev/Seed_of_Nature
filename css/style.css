@@ -780,3 +780,11 @@ body {
 .heart {
     width: clamp(25px, 3.5vw, 50px); /* Min, preferred, max width */
 }
+
+.life {
+    display: grid;
+}
+
+.life .heart {
+    grid-area: 1 / 1;
+}
