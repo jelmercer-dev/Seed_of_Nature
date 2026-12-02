@@ -23,9 +23,17 @@
             <div class="ground"></div> <!-- This is used to create the ground through CSS -->
 
             <!-- Used during the victory display -->
-            <div class="seed"></div>
             <div class="crop-field" id="cropField">
-                <div class="crop-plants" id="cropPlants"></div>
+                <div class="crop-plants" id="cropPlants">
+                    <img src="images/plants/plant-1.png" class="plant plant-1" alt="Plant">
+                    <img src="images/plants/plant-2.png" class="plant plant-2" alt="Plant">
+                    <img src="images/plants/plant-3.png" class="plant plant-3" alt="Plant">
+                    <img src="images/plants/plant-4.png" class="plant plant-4" alt="Plant">
+                    <img src="images/plants/plant-1.png" class="plant plant-5" alt="Plant">
+                    <img src="images/plants/plant-2.png" class="plant plant-6" alt="Plant">
+                    <img src="images/plants/plant-3.png" class="plant plant-7" alt="Plant">
+                    <img src="images/plants/plant-4.png" class="plant plant-8" alt="Plant">
+                </div>
             </div>
     </div>
     <main>
@@ -93,18 +101,35 @@
         </section>
         <section class="game-screen inactive" id="game-screen">
             <div class="game-box">
-            <div class="airplane">
-                <img id="airplane-game" alt="Airplane">
+                <div class="airplane">
+                    <img id="airplane-game" alt="Airplane">
+
+                    <img src="images/seed/seed.png" id="seed" alt="Seed"> <!-- This positioned inside the airplane to use the airplane position to position the seed -->
+                </div>
+                <div class="bird">
+                    <img id="bird" alt="Bird">
+                </div>
+                <div class="kite">
+                    <img id="kite" alt="Kite">
+                </div>
+                <div class="balloon">
+                    <img id="balloon" alt="Hot air balloon">
+                </div>
+                <div class="lives">
+                    <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
+                    <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
+                    <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
+                </div>
+                <button id="testVictory">Test Crop Field</button>
+                <button id="testSeed">Drop Seed</button>
+                <button id="testVictoryScreen">Test Victory Screen</button>
             </div>
-            <div class="bird">
-                <img id="bird" alt="Bird">
-            </div>
-            <div class="kite">
-                <img id="kite" alt="Kite">
-            </div>
-            <div class="balloon">
-                <img id="balloon" alt="Hot air balloon">
-            </div>
+        </section>
+        <section class="victory-screen inactive" id="victory-screen">
+            <h1>Mission Completed!</h1>
+            <div class="home-button">
+                <button id="restart-btn">Play Again</button>
+                <button id="victory-home-btn">Home</button>
             </div>
         </section>
     </main>
