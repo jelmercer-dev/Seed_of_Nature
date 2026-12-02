@@ -289,4 +289,3 @@ function gameloop(currentTime) {
 }
 
 requestAnimationFrame(gameloop)
-
