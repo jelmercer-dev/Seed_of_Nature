@@ -207,7 +207,10 @@ testVictoryScreen.addEventListener("click", showVictory);
 // Gameplay
 
 const airplane = document.querySelector(".airplane");
-const obstacles = document.querySelectorAll(".bird, .kite, .balloon");
+const kite = document.querySelector(".kite");
+const bird = document.querySelector(".bird")
+const balloon = document.querySelector(".balloon");
+const obstacles = [kite, bird, balloon];
 const lives = document.querySelectorAll(".life");
 
 let heartsRemaining = lives.length;
