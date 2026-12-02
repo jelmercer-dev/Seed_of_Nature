@@ -164,6 +164,46 @@ play_button.addEventListener("click", function() {
   game.classList.add("active");
 });
 
+/* TEST VICTORY BUTTON */
+
+const testVictory = document.getElementById("testVictory");
+const cropField = document.getElementById("cropField");
+
+testVictory.addEventListener("click", function () {
+    cropField.classList.add("arrive");
+});
+
+/* TEST DROP SEED BUTTON */
+
+const testSeed = document.getElementById("testSeed");
+const seed = document.getElementById("seed");
+
+testSeed.addEventListener("click", function () {
+    seed.classList.add("falling");
+});
+
+/* VICTORY SCREEN */
+
+const testVictoryScreen = document.getElementById("testVictoryScreen");
+const gameScreen = document.getElementById("game-screen");
+const victoryScreen = document.getElementById("victory-screen");
+const cropPlants = document.getElementById("cropPlants");
+
+function showVictory() {
+
+    gameScreen.classList.remove("active");
+    gameScreen.classList.add("inactive");
+
+    victoryScreen.classList.remove("inactive");
+    victoryScreen.classList.add("active");
+
+    cropPlants.classList.add("grow");
+
+    document.querySelector(".background").classList.add("stopped");
+}
+
+testVictoryScreen.addEventListener("click", showVictory);
+
 // Gameplay
 
 const airplane = document.querySelector(".airplane");
@@ -249,3 +289,4 @@ function gameloop(currentTime) {
 }
 
 requestAnimationFrame(gameloop)
+
