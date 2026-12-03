@@ -361,7 +361,7 @@ const Xspeed = 0.4;
 const Yspeed = 0.8;
 const kiteSpeed = 0.5;
 const birdSpeed = 0.5;
-const balloonSpeed = 0.05;
+const balloonSpeed = 0.3;
 
 const bottomY = 80;
 const topY = 0;
