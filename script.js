@@ -172,8 +172,9 @@ play_button.addEventListener("click", function() {
 
 /* Needed this before the play again actions to reset the game state when the player chooses to play again. */
 function resetGame() {
-    // Reset the crop field
+    // Reset the crop field, the plants and the seed to their initial state
     cropField.classList.remove("arrive");
+    seed.classList.remove("falling");
     cropPlants.classList.remove("grow");
 
     // Restart the background animation
