@@ -170,9 +170,23 @@ play_button.addEventListener("click", function() {
   game.classList.add("active");
 });
 
+/* Needed this before the play again actions to reset the game state when the player chooses to play again. */
+function resetGame() {
+    // Reset the crop field
+    cropField.classList.remove("arrive");
+    cropPlants.classList.remove("grow");
+
+    // Restart the background animation
+    document.querySelector(".background").classList.remove("stopped");
+
+    // SAFWAN AND DENYS - RESET THE GAME STATE VARIABLES HERE
+}
+
 /* VICTORY -> PLAY AGAIN */
 
 play_again_button.addEventListener("click", function() {
+  resetGame();
+
   home_victory.classList.remove("active");
   home_victory.classList.add("inactive");
 
@@ -183,6 +197,8 @@ play_again_button.addEventListener("click", function() {
 /* VICTORY -> HOME */
 
 home_victory_button.addEventListener("click", function() {
+  resetGame();
+
   home_victory.classList.remove("active");
   home_victory.classList.add("inactive");
 
@@ -193,6 +209,8 @@ home_victory_button.addEventListener("click", function() {
 /* GAME OVER -> PLAY AGAIN */
 
 play_again_game_over_button.addEventListener("click", function() {
+  resetGame();
+
   game_over.classList.remove("active");
   game_over.classList.add("inactive");
 
@@ -203,6 +221,8 @@ play_again_game_over_button.addEventListener("click", function() {
 /* GAME OVER -> HOME */
 
 home_game_over_button.addEventListener("click", function() {
+  resetGame();
+
   game_over.classList.remove("active");
   game_over.classList.add("inactive");
 
@@ -323,7 +343,7 @@ const topY = 0;
 const leftX = topY;
 const rightX = bottomY;
 
-let planeX = 4 
+let planeX = 4;
 let planeY = 45;
 
 
@@ -397,7 +417,7 @@ function wave1(dt) {
       isBirdMoving = false;
   }
   }
-  
+
   if(isBirdMoving === false) {
     if(isKiteMoving === false){
       kite.style.left = planeX + "%";
@@ -416,7 +436,7 @@ function wave1(dt) {
     if(isBalloonMoving === false){
       balloonX -= balloonSpeed * dt;
     }
-    
+
     if(balloonX < leftX) {
       isBalloonMoving = false;
     }
@@ -435,7 +455,7 @@ function updatePlane(dt) {
 
   if (keys.down && !keys.up) {
     planeY += speed * dt
-  } 
+  }
 
   if (keys.left && !keys.right) {
     planeX -= speed * dt
@@ -471,11 +491,11 @@ function updatePlane(dt) {
   kite.style.top = kiteY + "%";
   bird.style.left = birdX + "%";
   balloon.style.left = balloonX + "%";
-  
+
 }
 
 function gameloop(currentTime) {
-  
+
   if(last_time === null) {
     last_time = currentTime;
   }
@@ -490,7 +510,7 @@ function gameloop(currentTime) {
       checkCollisions();
   }
 
-  
+
 
   requestAnimationFrame(gameloop)
 }
