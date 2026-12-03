@@ -302,20 +302,45 @@ const lives = document.querySelectorAll(".life");
 
 let heartsRemaining = lives.length;
 
+// Collision, hitboxes and life management
+
 function checkCollisions() {
-  const airplaneRect = airplane.getBoundingClientRect();
+  let airplaneRect = airplane.getBoundingClientRect();
+  let airplane_percentX = airplaneRect.width * 0.1;
+  let airplane_percentY = airplaneRect.height * 0.3;
+
+  airplaneRect = {
+    left: airplaneRect.left + airplane_percentX,
+    right: airplaneRect.right - airplane_percentX,
+    top: airplaneRect.top + airplane_percentY,
+    bottom: airplaneRect.bottom - airplane_percentY
+  };
 
   for (const obstacle of obstacles) {
     if (obstacle.dataset.hit === "true") {
       continue;
     }
 
-    const obstacleRect = obstacle.getBoundingClientRect();
+    const obstacleBounds = obstacle.getBoundingClientRect();
+    let obstacle_percentX = 0;
+    let obstacle_percentY = 0;
+
+    if (obstacle === kite) {
+      obstacle_percentX = obstacleBounds.width * 0.25;
+      obstacle_percentY = obstacleBounds.height * 0;
+    } else if (obstacle === bird) {
+      obstacle_percentX = obstacleBounds.width * 0.05;
+      obstacle_percentY = obstacleBounds.height * 0.05;
+    } else if (obstacle === balloon) {
+      obstacle_percentX = obstacleBounds.width * 0.2;
+      obstacle_percentY = obstacleBounds.height * 0;
+    }
+
     if (
-      airplaneRect.left < obstacleRect.right &&
-      airplaneRect.right > obstacleRect.left &&
-      airplaneRect.top < obstacleRect.bottom &&
-      airplaneRect.bottom > obstacleRect.top
+      airplaneRect.left < obstacleBounds.right - obstacle_percentX &&
+      airplaneRect.right > obstacleBounds.left + obstacle_percentX &&
+      airplaneRect.top < obstacleBounds.bottom - obstacle_percentY &&
+      airplaneRect.bottom > obstacleBounds.top + obstacle_percentY
     ) {
       obstacle.dataset.hit = "true";
 
@@ -336,7 +361,7 @@ function checkCollisions() {
 const speed = 0.8;
 const kiteSpeed = 0.5;
 const birdSpeed = 0.5;
-const balloonSpeed = 0.3;
+const balloonSpeed = 0.05;
 
 
 const bottomY = 80;
