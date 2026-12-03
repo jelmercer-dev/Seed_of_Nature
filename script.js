@@ -82,7 +82,11 @@ const max_btn = document.querySelector('#max-btn');
 const go_back_settings_button = document.querySelector("#home-btn-settings");
 const back_home_button = document.querySelector("#home-btn");
 const play_button = document.querySelector("#play-btn")
-const start_home_button = document.querySelector("#start-home-btn")
+const start_home_button = document.querySelector("#start-home-btn");
+const play_again_button = document.querySelector("#restart-btn");
+const home_victory_button = document.querySelector("#victory-home-btn");
+const play_again_game_over_button = document.querySelector("#playagain-btn");
+const home_game_over_button = document.querySelector("#exit-btn");
 
 /* SELECTION OF SCREENS */
 
@@ -91,6 +95,9 @@ const instructions = document.querySelector("#instructions");
 const home_page = document.querySelector("#homepage");
 const setting = document.querySelector("#settingspage");
 const start_home = document.querySelector("#start-home-page");
+const home_victory = document.querySelector("#victory-screen");
+const game_over = document.querySelector("#game-over-screen");
+
 
 /* FIRST -> HOME */
 
@@ -120,6 +127,7 @@ settings_button.addEventListener("click", function() {
   setting.classList.add("active");
 });
 
+
 // Audio Manipulation
 mute_btn.addEventListener("click", function() {
   bgMusic.volume = 0;
@@ -144,8 +152,6 @@ go_back_settings_button.addEventListener("click", function() {
   home_page.classList.add("active");
 });
 
-
-
 /* INSTRUCTIONS -> GO BACK TO HOME PAGE */
 
 back_home_button.addEventListener("click", function() {
@@ -162,6 +168,46 @@ play_button.addEventListener("click", function() {
   instructions.classList.add("inactive");
   game.classList.remove("inactive");
   game.classList.add("active");
+});
+
+/* VICTORY -> PLAY AGAIN */
+
+play_again_button.addEventListener("click", function() {
+  home_victory.classList.remove("active");
+  home_victory.classList.add("inactive");
+
+  game.classList.remove("inactive");
+  game.classList.add("active");
+});
+
+/* VICTORY -> HOME */
+
+home_victory_button.addEventListener("click", function() {
+  home_victory.classList.remove("active");
+  home_victory.classList.add("inactive");
+
+  home_page.classList.remove("inactive");
+  home_page.classList.add("active");
+});
+
+/* GAME OVER -> PLAY AGAIN */
+
+play_again_game_over_button.addEventListener("click", function() {
+  game_over.classList.remove("active");
+  game_over.classList.add("inactive");
+
+  game.classList.remove("inactive");
+  game.classList.add("active");
+});
+
+/* GAME OVER -> HOME */
+
+home_game_over_button.addEventListener("click", function() {
+  game_over.classList.remove("active");
+  game_over.classList.add("inactive");
+
+  home_page.classList.remove("inactive");
+  home_page.classList.add("active");
 });
 
 /* TEST VICTORY BUTTON */
@@ -203,6 +249,26 @@ function showVictory() {
 }
 
 testVictoryScreen.addEventListener("click", showVictory);
+
+/* GAME OVER SCREEN */
+
+/* GAME OVER SCREEN */
+
+const testGameOverScreen = document.getElementById("testGameOverScreen");
+const gameOverScreen = document.getElementById("game-over-screen");
+
+function showGameOver() {
+
+    gameScreen.classList.remove("active");
+    gameScreen.classList.add("inactive");
+
+    gameOverScreen.classList.remove("inactive");
+    gameOverScreen.classList.add("active");
+
+    document.querySelector(".background").classList.add("stopped");
+}
+
+testGameOverScreen.addEventListener("click", showGameOver);
 
 // Gameplay
 
