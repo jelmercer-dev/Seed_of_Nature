@@ -316,6 +316,88 @@ body {
     width: 25%;
 }
 
+
+.confirm-buttons {
+    position: fixed;
+    top: 50%;
+    left: 30%;
+    display: flex;
+    justify-content: center;
+    align-self: start;
+    gap: 1.25rem;
+    margin: 0;
+}
+
+.confirm-popup h1 {
+    font-family: "Galindo", sans-serif;
+    text-align:center;
+    margin-top:20%;
+    font-size: 4.05rem;
+    font-weight: bold;
+    color: #164e44;
+    line-height: 1.1;
+}
+
+.confirm-buttons button {
+    height: 3.25rem;
+    width: 17.625rem;
+    padding: 15px 90px;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 15px;
+    color: #164e44;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.exit-popup {
+    position: fixed;
+    top: 20%;
+    left: 28%;
+    padding: 2.5rem 5%;
+    align-content: center;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 25rem;
+    background-color: #f0ebe9;
+    border-radius: 1.25rem;
+}
+
+.exit-popup h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-top: auto;
+}
+
+.exit-buttons {    
+    display: flex;
+    justify-content: center;
+    margin-top: 3.125rem;
+    width: 100%;
+    gap: 4%
+
+}
+
+.exit-buttons button {
+    width: 50%;
+    min-height: 3.75rem;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 1.25rem;
+    color: #164e44;
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+
+#continue-btn:hover,
+#confirm-exit-btn:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
 /* GAME PAGE RULES */
 
 .game-screen {
