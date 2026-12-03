@@ -1,74 +1,68 @@
 /* It takes the object ID to select the specific element, then an array of image paths and a speed value */
 
 function animate(objectID, all_frames, speed_of_animation) {
-    /* It takes the object ID to select the specific element */
-    const image_to_animate = document.getElementById(objectID);
-    /* Frame set to 0 to start the animation from the first image in the array */
-    let frame = 0;
+  /* It takes the object ID to select the specific element */
+  const image_to_animate = document.getElementById(objectID);
+  /* Frame set to 0 to start the animation from the first image in the array */
+  let frame = 0;
 
-    /* This is also outside of the return to fix the issue that when the page is reloaded, for a moment the images are not available */
-    image_to_animate.src = all_frames[frame];
+  /* This is also outside of the return to fix the issue that when the page is reloaded, for a moment the images are not available */
+  image_to_animate.src = all_frames[frame];
 
-    /* The setInterval function is used to create a loop that updates the image source at the specified speed */
-    return setInterval(() => {
+  /* The setInterval function is used to create a loop that updates the image source at the specified speed */
+  return setInterval(() => {
     /* The frame is incremented to move to the next image in the array, returning to 0 after the last one */
     frame = (frame + 1) % all_frames.length;
     /* The source of the image is updated to the current frame in the array */
     image_to_animate.src = all_frames[frame];
-    }, speed_of_animation);
+  }, speed_of_animation);
 }
 
 airplanePics = [
   "images/airplane/airplane_propeller_1.png",
-  "images/airplane/airplane_propeller_2.png"
+  "images/airplane/airplane_propeller_2.png",
 ];
 
 birdPics = [
   "images/bird/bird_wing_down.png",
   "images/bird/bird_wing_middle.png",
   "images/bird/bird_wing_up.png",
-  "images/bird/bird_wing_middle.png"
+  "images/bird/bird_wing_middle.png",
 ];
 
 kitePics = [
   "images/kite/kite_sway_left.png",
   "images/kite/kite_center.png",
   "images/kite/kite_sway_right.png",
-  "images/kite/kite_center.png"
+  "images/kite/kite_center.png",
 ];
 
 balloonPics = [
   "images/balloon/balloon_sway_left.png",
   "images/balloon/balloon_center.png",
   "images/balloon/balloon_sway_right.png",
-  "images/balloon/balloon_center.png"
+  "images/balloon/balloon_center.png",
 ];
 
-keyPics = [
-  "images/keys/keys-1.png",
-  "images/keys/keys-2.png"
-];
+keyPics = ["images/keys/keys-1.png", "images/keys/keys-2.png"];
 
-animate('airplane-game', airplanePics, 150);
-animate('airplane-seeds-instructions', airplanePics, 150);
+animate("airplane-game", airplanePics, 150);
+animate("airplane-seeds-instructions", airplanePics, 150);
 
+animate("bird", birdPics, 200);
+animate("kite", kitePics, 200);
+animate("balloon", balloonPics, 200);
 
-animate('bird', birdPics, 200);
-animate('kite', kitePics, 200);
-animate('balloon', balloonPics, 200);
+animate("bird-instructions", birdPics, 200);
+animate("kite-instructions", kitePics, 200);
+animate("balloon-instructions", balloonPics, 200);
 
-animate('bird-instructions', birdPics, 200);
-animate('kite-instructions', kitePics, 200);
-animate('balloon-instructions', balloonPics, 200);
-
-animate('keys', keyPics, 500);
+animate("keys", keyPics, 500);
 
 // Audio
-const bgMusic = new Audio("music/bgm.mp3")
+const bgMusic = new Audio("music/bgm.mp3");
 bgMusic.loop = true;
 bgMusic.volume = 0.5;
-
-
 
 /* BUTTONS FUNCTIONALITIES */
 
@@ -76,12 +70,12 @@ bgMusic.volume = 0.5;
 
 const start_game_button = document.querySelector("#start-btn");
 const settings_button = document.querySelector("#setting-btn");
-const volume_slider = document.querySelector('#volume');
-const mute_btn = document.querySelector('#mute-btn');
-const max_btn = document.querySelector('#max-btn');
+const volume_slider = document.querySelector("#volume");
+const mute_btn = document.querySelector("#mute-btn");
+const max_btn = document.querySelector("#max-btn");
 const go_back_settings_button = document.querySelector("#home-btn-settings");
 const back_home_button = document.querySelector("#home-btn");
-const play_button = document.querySelector("#play-btn")
+const play_button = document.querySelector("#play-btn");
 const start_home_button = document.querySelector("#start-home-btn");
 const play_again_button = document.querySelector("#restart-btn");
 const home_victory_button = document.querySelector("#victory-home-btn");
@@ -98,10 +92,9 @@ const start_home = document.querySelector("#start-home-page");
 const home_victory = document.querySelector("#victory-screen");
 const game_over = document.querySelector("#game-over-screen");
 
-
 /* FIRST -> HOME */
 
-start_home_button.addEventListener("click", function() {
+start_home_button.addEventListener("click", function () {
   start_home.classList.remove("active");
   start_home.classList.add("inactive");
   home_page.classList.remove("inactive");
@@ -111,7 +104,7 @@ start_home_button.addEventListener("click", function() {
 
 /* HOME -> START GAME -> OPENS INSTRUCTIONS */
 
-start_game_button.addEventListener("click", function() {
+start_game_button.addEventListener("click", function () {
   home_page.classList.remove("active");
   home_page.classList.add("inactive");
   instructions.classList.remove("inactive");
@@ -120,32 +113,31 @@ start_game_button.addEventListener("click", function() {
 
 /* HOME -> SETTINGS */
 
-settings_button.addEventListener("click", function() {
+settings_button.addEventListener("click", function () {
   home_page.classList.remove("active");
   home_page.classList.add("inactive");
   setting.classList.remove("inactive");
   setting.classList.add("active");
 });
 
-
 // Audio Manipulation
-mute_btn.addEventListener("click", function() {
+mute_btn.addEventListener("click", function () {
   bgMusic.volume = 0;
   volume_slider.value = 0;
-})
+});
 
-max_btn.addEventListener("click", function() {
+max_btn.addEventListener("click", function () {
   bgMusic.volume = 1;
   volume_slider.value = 100;
-})
+});
 
-volume_slider.addEventListener("input", function() {
+volume_slider.addEventListener("input", function () {
   bgMusic.volume = volume_slider.value / 100;
-})
+});
 
 /* SETTINGS -> HOME */
 
-go_back_settings_button.addEventListener("click", function() {
+go_back_settings_button.addEventListener("click", function () {
   setting.classList.remove("active");
   setting.classList.add("inactive");
   home_page.classList.remove("inactive");
@@ -154,7 +146,7 @@ go_back_settings_button.addEventListener("click", function() {
 
 /* INSTRUCTIONS -> GO BACK TO HOME PAGE */
 
-back_home_button.addEventListener("click", function() {
+back_home_button.addEventListener("click", function () {
   instructions.classList.remove("active");
   instructions.classList.add("inactive");
   home_page.classList.remove("inactive");
@@ -163,7 +155,7 @@ back_home_button.addEventListener("click", function() {
 
 /* INSTRUCTIONS -> PLAY */
 
-play_button.addEventListener("click", function() {
+play_button.addEventListener("click", function () {
   instructions.classList.remove("active");
   instructions.classList.add("inactive");
   game.classList.remove("inactive");
@@ -172,20 +164,20 @@ play_button.addEventListener("click", function() {
 
 /* Needed this before the play again actions to reset the game state when the player chooses to play again. */
 function resetGame() {
-    // Reset the crop field, the plants and the seed to their initial state
-    cropField.classList.remove("arrive");
-    seed.classList.remove("falling");
-    cropPlants.classList.remove("grow");
+  // Reset the crop field, the plants and the seed to their initial state
+  cropField.classList.remove("arrive");
+  seed.classList.remove("falling");
+  cropPlants.classList.remove("grow");
 
-    // Restart the background animation
-    document.querySelector(".background").classList.remove("stopped");
+  // Restart the background animation
+  document.querySelector(".background").classList.remove("stopped");
 
-    // SAFWAN AND DENYS - RESET THE GAME STATE VARIABLES HERE
+  // SAFWAN AND DENYS - RESET THE GAME STATE VARIABLES HERE
 }
 
 /* VICTORY -> PLAY AGAIN */
 
-play_again_button.addEventListener("click", function() {
+play_again_button.addEventListener("click", function () {
   resetGame();
 
   home_victory.classList.remove("active");
@@ -197,7 +189,7 @@ play_again_button.addEventListener("click", function() {
 
 /* VICTORY -> HOME */
 
-home_victory_button.addEventListener("click", function() {
+home_victory_button.addEventListener("click", function () {
   resetGame();
 
   home_victory.classList.remove("active");
@@ -209,7 +201,7 @@ home_victory_button.addEventListener("click", function() {
 
 /* GAME OVER -> PLAY AGAIN */
 
-play_again_game_over_button.addEventListener("click", function() {
+play_again_game_over_button.addEventListener("click", function () {
   resetGame();
 
   game_over.classList.remove("active");
@@ -221,7 +213,7 @@ play_again_game_over_button.addEventListener("click", function() {
 
 /* GAME OVER -> HOME */
 
-home_game_over_button.addEventListener("click", function() {
+home_game_over_button.addEventListener("click", function () {
   resetGame();
 
   game_over.classList.remove("active");
@@ -237,7 +229,7 @@ const testVictory = document.getElementById("testVictory");
 const cropField = document.getElementById("cropField");
 
 testVictory.addEventListener("click", function () {
-    cropField.classList.add("arrive");
+  cropField.classList.add("arrive");
 });
 
 /* TEST DROP SEED BUTTON */
@@ -246,7 +238,7 @@ const testSeed = document.getElementById("testSeed");
 const seed = document.getElementById("seed");
 
 testSeed.addEventListener("click", function () {
-    seed.classList.add("falling");
+  seed.classList.add("falling");
 });
 
 /* VICTORY SCREEN */
@@ -257,16 +249,15 @@ const victoryScreen = document.getElementById("victory-screen");
 const cropPlants = document.getElementById("cropPlants");
 
 function showVictory() {
+  gameScreen.classList.remove("active");
+  gameScreen.classList.add("inactive");
 
-    gameScreen.classList.remove("active");
-    gameScreen.classList.add("inactive");
+  victoryScreen.classList.remove("inactive");
+  victoryScreen.classList.add("active");
 
-    victoryScreen.classList.remove("inactive");
-    victoryScreen.classList.add("active");
+  cropPlants.classList.add("grow");
 
-    cropPlants.classList.add("grow");
-
-    document.querySelector(".background").classList.add("stopped");
+  document.querySelector(".background").classList.add("stopped");
 }
 
 testVictoryScreen.addEventListener("click", showVictory);
@@ -279,23 +270,28 @@ const testGameOverScreen = document.getElementById("testGameOverScreen");
 const gameOverScreen = document.getElementById("game-over-screen");
 
 function showGameOver() {
+  gameScreen.classList.remove("active");
+  gameScreen.classList.add("inactive");
 
-    gameScreen.classList.remove("active");
-    gameScreen.classList.add("inactive");
+  gameOverScreen.classList.remove("inactive");
+  gameOverScreen.classList.add("active");
 
-    gameOverScreen.classList.remove("inactive");
-    gameOverScreen.classList.add("active");
-
-    document.querySelector(".background").classList.add("stopped");
+  document.querySelector(".background").classList.add("stopped");
 }
 
 testGameOverScreen.addEventListener("click", showGameOver);
+
+// Randomizer
+
+function rand(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
 
 // Gameplay
 
 const airplane = document.querySelector(".airplane");
 const kite = document.querySelector(".kite");
-const bird = document.querySelector(".bird")
+const bird = document.querySelector(".bird");
 const balloon = document.querySelector(".balloon");
 const obstacles = [kite, bird, balloon];
 const lives = document.querySelectorAll(".life");
@@ -346,8 +342,12 @@ function checkCollisions() {
 
       if (heartsRemaining > 0) {
         const life = lives[lives.length - heartsRemaining];
-        life.querySelector(".heart-red").classList.replace("active", "inactive");
-        life.querySelector(".heart-grey").classList.replace("inactive", "active");
+        life
+          .querySelector(".heart-red")
+          .classList.replace("active", "inactive");
+        life
+          .querySelector(".heart-grey")
+          .classList.replace("inactive", "active");
         heartsRemaining--;
       }
 
@@ -357,12 +357,11 @@ function checkCollisions() {
 }
 
 // Key Manipulation and game vars
-
-const speed = 0.8;
+const Xspeed = 0.4;
+const Yspeed = 0.8;
 const kiteSpeed = 0.5;
 const birdSpeed = 0.5;
 const balloonSpeed = 0.05;
-
 
 const bottomY = 80;
 const topY = 0;
@@ -371,7 +370,6 @@ const rightX = bottomY;
 
 let planeX = 4;
 let planeY = 45;
-
 
 let kiteY = 100;
 kite.style.left = planeX + "%";
@@ -383,17 +381,21 @@ let isBirdMoving = false;
 let balloonX = 100;
 let isBalloonMoving = false;
 
-let firstWave = true;
+let obstacle_left_x = -20;
+let obstacle_top_y = -20;
+
+let currentWave = 1;
+let phase = 1;
 
 const keys = {
   up: false,
   down: false,
   left: false,
-  right: false
-}
+  right: false,
+};
 
-function keyHit(e,isDown) {
-  switch(e.key) {
+function keyHit(e, isDown) {
+  switch (e.key) {
     case "ArrowUp":
     case "W":
     case "w":
@@ -429,42 +431,173 @@ document.addEventListener("keyup", (e) => keyHit(e, false));
 window.addEventListener("blur", () => {
   keys.up = false;
   keys.down = false;
-})
+});
+
+// Position reset for obstacles at the end of the wave
+
+function resetObstacles() {
+  birdX = 100;
+  kiteY = 100;
+  balloonX = 100;
+}
+
+function resetKiteX() {
+  kite.style.left = planeX + "%";
+}
+
+function resetBirdY() {
+  bird.style.top = planeY + "%";
+}
+
+function resetBalloonY() {
+  balloon.style.top = rand(topY + 20, bottomY - 20) + "%";
+}
+
+// Mover
+
+function moveBird(dt, multiplier) {
+  birdX -= birdSpeed * multiplier * dt;
+}
+
+function moveKite(dt, multiplier) {
+  kiteY -= kiteSpeed * multiplier * dt;
+}
+
+function moveBalloon(dt, multiplier) {
+  balloonX -= balloonSpeed * multiplier * dt;
+}
 
 // Waves
 
 function wave1(dt) {
+  if (isBirdMoving === false) {
+    resetBirdY();
+    isBirdMoving = true;
+  }
 
-  isBirdMoving = true
-
-  if(isBirdMoving === true){
-    birdX -= birdSpeed * dt;
-    if(birdX < leftX) {
+  if (isBirdMoving === true) {
+    moveBird(dt, 1);
+    if (birdX < obstacle_left_x) {
       isBirdMoving = false;
-  }
+    }
   }
 
-  if(isBirdMoving === false) {
-    if(isKiteMoving === false){
-      kite.style.left = planeX + "%";
+  if (isBirdMoving === false) {
+    if (isKiteMoving === false) {
+      resetKiteX();
       isKiteMoving = true;
     }
-    if(isKiteMoving === true){
-      kiteY -= kiteSpeed * dt;
+    if (isKiteMoving === true) {
+      moveKite(dt, 1);
     }
 
-    if(kiteY < topY - 20) {
+    if (kiteY < obstacle_top_y) {
       isKiteMoving = false;
+    }
+  }
+
+  if (isBirdMoving === false && isKiteMoving === false) {
+    if (isBalloonMoving === false) {
+      resetBalloonY();
+      isBalloonMoving = true;
+    }
+
+    if (isBalloonMoving === true) {
+      moveBalloon(dt, 1);
+    }
+
+    if (balloonX < obstacle_left_x) {
+      isBalloonMoving = false;
+      currentWave = 2;
+      resetObstacles();
+    }
   }
 }
 
-  if(isBirdMoving === false && isKiteMoving === false) {
-    if(isBalloonMoving === false){
-      balloonX -= balloonSpeed * dt;
+function wave2(dt) {
+  if (phase === 1) {
+    if (isBirdMoving === false) {
+      resetBirdY();
+      isBirdMoving = true;
     }
 
-    if(balloonX < leftX) {
+    if (isBirdMoving === true) {
+      moveBird(dt, 1.4);
+    }
+
+    if (isKiteMoving === false) {
+      resetKiteX();
+      isKiteMoving = true;
+    }
+
+    if (isKiteMoving === true) {
+      moveKite(dt, 1.5);
+    }
+
+    if (birdX < obstacle_left_x) {
+      isBirdMoving = false;
+    }
+
+    if (kiteY < obstacle_top_y) {
+      isKiteMoving = false;
+      resetObstacles();
+      phase = 2;
+    }
+  }
+
+  if (phase === 2) {
+    isBirdMoving = true;
+
+    if (isBirdMoving === true) {
+      moveBird(dt, 1.5);
+    }
+
+    if (birdX < obstacle_left_x) {
+      isBirdMoving = false;
+    }
+
+    if (isBalloonMoving === false) {
+      resetBalloonY();
+      isBalloonMoving = true;
+    }
+    if (isBalloonMoving === true) {
+      moveBalloon(dt, 1.5);
+    }
+
+    if (balloonX < obstacle_left_x) {
       isBalloonMoving = false;
+      resetObstacles();
+      phase = 3;
+    }
+  }
+
+  if (phase === 3) {
+    if (isKiteMoving === false) {
+      resetKiteX();
+      isKiteMoving = true;
+    }
+
+    if (isKiteMoving === true) {
+      moveKite(dt, 1.5);
+    }
+
+    if (kiteY < obstacle_top_y) {
+      isKiteMoving = false;
+    }
+
+    if (isBalloonMoving === false) {
+      resetBalloonY();
+      isBalloonMoving = true;
+    }
+    if (isBalloonMoving === true) {
+      moveBalloon(dt, 1.5);
+    }
+
+    if (balloonX < obstacle_left_x) {
+      isBalloonMoving = false;
+      resetObstacles();
+      phase = 1;
+      currentWave = 3;
     }
   }
 }
@@ -474,21 +607,20 @@ const target_ms = 1000 / 60;
 let last_time = null;
 
 function updatePlane(dt) {
-
-  if(keys.up && !keys.down) {
-    planeY -= speed * dt
+  if (keys.up && !keys.down) {
+    planeY -= Yspeed * dt;
   }
 
   if (keys.down && !keys.up) {
-    planeY += speed * dt
+    planeY += Yspeed * dt;
   }
 
   if (keys.left && !keys.right) {
-    planeX -= speed * dt
+    planeX -= Xspeed * dt;
   }
 
   if (keys.right && !keys.left) {
-    planeX += speed * dt
+    planeX += Xspeed * dt;
   }
 
   if (planeY <= topY) {
@@ -499,46 +631,45 @@ function updatePlane(dt) {
     planeY = bottomY;
   }
 
-  if (planeX <= topY) {
-    planeX = topY;
+  if (planeX <= leftX) {
+    planeX = leftX;
   }
 
-  if (planeX >= bottomY) {
-    planeX = bottomY;
+  if (planeX >= rightX) {
+    planeX = rightX;
   }
 
-  if(firstWave === true) {
+  if (currentWave === 1) {
     wave1(dt);
   }
 
+  if (currentWave === 2) {
+    wave2(dt);
+  }
 
   airplane.style.top = planeY + "%";
   airplane.style.left = planeX + "%";
   kite.style.top = kiteY + "%";
   bird.style.left = birdX + "%";
   balloon.style.left = balloonX + "%";
-
 }
 
 function gameloop(currentTime) {
-
-  if(last_time === null) {
+  if (last_time === null) {
     last_time = currentTime;
   }
 
   let dt = (currentTime - last_time) / target_ms;
-  dt = Math.min(dt,3)
+  dt = Math.min(dt, 3);
 
-  last_time = currentTime
+  last_time = currentTime;
 
-  if(game.classList.contains("active")){
-      updatePlane(dt);
-      checkCollisions();
+  if (game.classList.contains("active")) {
+    updatePlane(dt);
+    checkCollisions();
   }
 
-
-
-  requestAnimationFrame(gameloop)
+  requestAnimationFrame(gameloop);
 }
 
-requestAnimationFrame(gameloop)
+requestAnimationFrame(gameloop);
