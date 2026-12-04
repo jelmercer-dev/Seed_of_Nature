@@ -11,7 +11,6 @@
 }
 
 body {
-    margin: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -313,6 +312,7 @@ body {
     color: #ffffff;
 }
 
+
 #bird-instructions, #kite-instructions, #balloon-instructions {
     width: 25%;
 }
@@ -353,7 +353,7 @@ body {
 }
 .exit-popup {
     position: fixed;
-    top: 20%;
+    top: 50%;
     left: 28%;
     padding: 2.5rem 5%;
     align-content: center;
@@ -399,6 +399,152 @@ body {
     color: #ffffff;
 }
 
+.playername {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 45rem;
+    min-height: 25rem;
+    padding: 2rem 3rem;
+    box-sizing: border-box;
+    background-color: #f8f6ed;
+    border-radius: 2rem;
+    border: 1px solid #d5ddcf;
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+}
+
+.playername h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.name-input {
+    width: 100%;
+    color: #164e44;
+    text-align: center;
+    font-size: 1.25rem;
+
+}
+
+.name-input p {
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+}
+
+.name-input input {
+    width: 72%;
+    height: 2.75rem;
+    text-align:center;
+    border-radius: 2rem;
+    padding-left: 1rem;
+    border: none;
+    border-radius: 1.25rem;
+    font-size: 1.25rem;
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+}
+
+.playername-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 4%;
+    margin-top: 3.5rem;
+}
+
+.playername-buttons button {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 2rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.25rem);
+    background-color: #ffd35a;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#home-btn-playername:hover,
+#submit-name-btn:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
+.winnername {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem;
+    width: 90%;
+    max-width: 45rem;
+    min-height: 25rem;
+    box-sizing: border-box;
+    background-color: #f8f6ed;
+    border: 1px solid #d5ddcf;
+    border-radius: 2rem;
+}
+
+.winnername h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.winnername p {
+    font-family: "Galindo", sans-serif;
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 3rem;
+}
+
+.winnername-list {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9375rem;
+    margin-top: 2rem;
+    padding: 3.5rem 1.5rem 2rem;
+    background-color: #edf2df;
+    border: 2px solid #b5c59d;
+    border-radius: 2rem;
+}
+
+.winnername-list span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: #164e44;
+    overflow-wrap: anywhere;
+    text-align: center;
+    background-color: #f8f6ed;
+    border: 2px solid #8da970;
+    border-radius: 2rem;
+}
+
 /* GAME PAGE RULES */
 
 .game-screen {
@@ -411,16 +557,18 @@ body {
 .game-box {
     position: absolute;
 
-    /* To make the box to be at the top left corner of the screen */
-    top: 0;
-    left: 0;
+    /* Center the game in the browser */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 
-    /* To make the box to fill the entire screen so that the obstacles do not disappear out of nowhere*/
-    width: 100%;
-    height: 100%;
+    /* Responsive game dimensions */
+    width: min(100vw, calc(100dvh * 16 / 9));
+    aspect-ratio: 16 / 9;
 
     /* Hide anything outside the game */
     overflow: hidden;
+
     z-index: 1;
 }
 
@@ -744,12 +892,6 @@ body {
     right: 20px;
 }
 
-#testGameOverScreen {
-    position: fixed;
-    top: 200px;
-    right: 20px;
-}
-
 /* VICTORY SCREEN */
 
 .victory-screen {
@@ -854,7 +996,6 @@ body {
 .lives {
     position: absolute;
     top: 3%;
-    left: 3%;
 
     display: flex;
     align-items: center;
