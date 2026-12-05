@@ -528,6 +528,14 @@ body {
     border-radius: 2rem;
 }
 
+.golden-cup {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 25%;
+    height: auto;
+}
+
 .winnername-list span {
     display: flex;
     align-items: center;
