@@ -298,6 +298,8 @@ const lives = document.querySelectorAll(".life");
 
 let heartsRemaining = lives.length;
 
+// Collision, hitboxes and life management
+
 function checkCollisions() {
   let airplaneRect = airplane.getBoundingClientRect();
   let airplane_percentX = airplaneRect.width * 0.1;
@@ -315,12 +317,26 @@ function checkCollisions() {
       continue;
     }
 
-    const obstacleRect = obstacle.getBoundingClientRect();
+    const obstacleBounds = obstacle.getBoundingClientRect();
+    let obstacle_percentX = 0;
+    let obstacle_percentY = 0;
+
+    if (obstacle === kite) {
+      obstacle_percentX = obstacleBounds.width * 0.25;
+      obstacle_percentY = obstacleBounds.height * 0;
+    } else if (obstacle === bird) {
+      obstacle_percentX = obstacleBounds.width * 0.05;
+      obstacle_percentY = obstacleBounds.height * 0.05;
+    } else if (obstacle === balloon) {
+      obstacle_percentX = obstacleBounds.width * 0.2;
+      obstacle_percentY = obstacleBounds.height * 0;
+    }
+
     if (
-      airplaneRect.left < obstacleRect.right &&
-      airplaneRect.right > obstacleRect.left &&
-      airplaneRect.top < obstacleRect.bottom &&
-      airplaneRect.bottom > obstacleRect.top
+      airplaneRect.left < obstacleBounds.right - obstacle_percentX &&
+      airplaneRect.right > obstacleBounds.left + obstacle_percentX &&
+      airplaneRect.top < obstacleBounds.bottom - obstacle_percentY &&
+      airplaneRect.bottom > obstacleBounds.top + obstacle_percentY
     ) {
       obstacle.dataset.hit = "true";
 
