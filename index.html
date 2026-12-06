@@ -116,13 +116,23 @@
                     <img id="balloon" alt="Hot air balloon">
                 </div>
                 <div class="lives">
-                    <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
-                    <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
-                    <img class="heart" src="images/hearts/heart-red.png" alt="Heart">
+                    <span class="life">
+                        <img class="heart heart-red active" src="images/hearts/heart-red.png" alt="Life">
+                        <img class="heart heart-grey inactive" src="images/hearts/heart-grey.png" alt="Lost life">
+                    </span>
+                    <span class="life">
+                        <img class="heart heart-red active" src="images/hearts/heart-red.png" alt="Life">
+                        <img class="heart heart-grey inactive" src="images/hearts/heart-grey.png" alt="Lost life">
+                    </span>
+                    <span class="life">
+                        <img class="heart heart-red active" src="images/hearts/heart-red.png" alt="Life">
+                        <img class="heart heart-grey inactive" src="images/hearts/heart-grey.png" alt="Lost life">
+                    </span>
                 </div>
                 <button id="testVictory">Test Crop Field</button>
                 <button id="testSeed">Drop Seed</button>
                 <button id="testVictoryScreen">Test Victory Screen</button>
+                <button id="testGameOverScreen">Test Game Over Screen</button>
             </div>
         </section>
         <section class="victory-screen inactive" id="victory-screen">
@@ -132,6 +142,21 @@
                 <button id="victory-home-btn">Home</button>
             </div>
         </section>
+        <section class="confirm-popup inactive" id="game-over-screen">
+            <h1>Take a breath. Try again!</h1>
+            <div class="confirm-buttons">
+                <button id="playagain-btn">Play Again</button>
+                <button id="exit-btn">Exit</button>
+            </div>
+        </section>
+        <section class="exit-popup inactive" id="exit-popup">
+            <h1>Are you sure you<br>want to exit?</h1>
+            <div class="exit-buttons">
+                <button id="continue-btn">Yes</button>
+                <button id="confirm-exit-btn">Go back</button>
+            </div>
+        </section>
+    </div>
     </main>
   </body>
 </html>

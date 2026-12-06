@@ -11,6 +11,7 @@
 }
 
 body {
+    margin: 0;
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -316,6 +317,88 @@ body {
     width: 25%;
 }
 
+
+.confirm-buttons {
+    position: fixed;
+    top: 50%;
+    left: 30%;
+    display: flex;
+    justify-content: center;
+    align-self: start;
+    gap: 1.25rem;
+    margin: 0;
+}
+
+.confirm-popup h1 {
+    font-family: "Galindo", sans-serif;
+    text-align:center;
+    margin-top:20%;
+    font-size: 4.05rem;
+    font-weight: bold;
+    color: #164e44;
+    line-height: 1.1;
+}
+
+.confirm-buttons button {
+    height: 3.25rem;
+    width: 17.625rem;
+    padding: 15px 90px;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 15px;
+    color: #164e44;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.exit-popup {
+    position: fixed;
+    top: 20%;
+    left: 28%;
+    padding: 2.5rem 5%;
+    align-content: center;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 25rem;
+    background-color: #f0ebe9;
+    border-radius: 1.25rem;
+}
+
+.exit-popup h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-top: auto;
+}
+
+.exit-buttons {    
+    display: flex;
+    justify-content: center;
+    margin-top: 3.125rem;
+    width: 100%;
+    gap: 4%
+
+}
+
+.exit-buttons button {
+    width: 50%;
+    min-height: 3.75rem;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 1.25rem;
+    color: #164e44;
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+
+#continue-btn:hover,
+#confirm-exit-btn:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
 /* GAME PAGE RULES */
 
 .game-screen {
@@ -328,18 +411,16 @@ body {
 .game-box {
     position: absolute;
 
-    /* Center the game in the browser */
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    /* To make the box to be at the top left corner of the screen */
+    top: 0;
+    left: 0;
 
-    /* Responsive game dimensions */
-    width: min(100vw, calc(100dvh * 16 / 9));
-    aspect-ratio: 16 / 9;
+    /* To make the box to fill the entire screen so that the obstacles do not disappear out of nowhere*/
+    width: 100%;
+    height: 100%;
 
     /* Hide anything outside the game */
     overflow: hidden;
-
     z-index: 1;
 }
 
@@ -663,6 +744,12 @@ body {
     right: 20px;
 }
 
+#testGameOverScreen {
+    position: fixed;
+    top: 200px;
+    right: 20px;
+}
+
 /* VICTORY SCREEN */
 
 .victory-screen {
@@ -767,6 +854,7 @@ body {
 .lives {
     position: absolute;
     top: 3%;
+    left: 3%;
 
     display: flex;
     align-items: center;
@@ -779,4 +867,12 @@ body {
 
 .heart {
     width: clamp(25px, 3.5vw, 50px); /* Min, preferred, max width */
+}
+
+.life {
+    display: grid;
+}
+
+.life .heart {
+    grid-area: 1 / 1;
 }
