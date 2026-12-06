@@ -309,7 +309,7 @@ function checkCollisions() {
     left: airplaneRect.left + airplane_percentX,
     right: airplaneRect.right - airplane_percentX,
     top: airplaneRect.top + airplane_percentY,
-    bottom: airplaneRect.bottom - airplane_percentY
+    bottom: airplaneRect.bottom - airplane_percentY,
   };
 
   for (const obstacle of obstacles) {
@@ -379,13 +379,19 @@ let birdX = 100;
 let isBirdMoving = false;
 
 let balloonX = 100;
+let balloonY = -20;
 let isBalloonMoving = false;
 
 let obstacle_left_x = -20;
+let obstacle_right_x = 120;
 let obstacle_top_y = -20;
 
 let currentWave = 1;
 let phase = 1;
+
+let birdRepeat = 0;
+let kiteRepeat = 0;
+let balloonRepeat = 0;
 
 const keys = {
   up: false,
@@ -438,19 +444,29 @@ window.addEventListener("blur", () => {
 function resetObstacles() {
   birdX = 100;
   kiteY = 100;
-  balloonX = 100;
 }
-
 function resetKiteX() {
   kite.style.left = planeX + "%";
 }
 
 function resetBirdY() {
-  bird.style.top = planeY + "%";
+  if (currentWave !== 3) {
+    bird.style.top = planeY + "%";
+  } else {
+    bird.style.top = rand(topY + 20, bottomY) + "%";
+  }
 }
 
 function resetBalloonY() {
-  balloon.style.top = rand(topY + 20, bottomY - 20) + "%";
+  currentWave === 3
+    ? (balloonY = -30)
+    : (balloonY = rand(topY + 20, bottomY - 20));
+}
+
+function resetBalloonX() {
+  currentWave === 3
+    ? (balloonX = rand(obstacle_left_x + 35, obstacle_right_x - 35))
+    : (balloonX = 100);
 }
 
 // Mover
@@ -464,7 +480,9 @@ function moveKite(dt, multiplier) {
 }
 
 function moveBalloon(dt, multiplier) {
-  balloonX -= balloonSpeed * multiplier * dt;
+  currentWave === 3
+    ? (balloonY += balloonSpeed * multiplier * dt)
+    : (balloonX -= balloonSpeed * multiplier * dt);
 }
 
 // Waves
@@ -510,6 +528,7 @@ function wave1(dt) {
       isBalloonMoving = false;
       currentWave = 2;
       resetObstacles();
+      resetBalloonX();
     }
   }
 }
@@ -541,6 +560,7 @@ function wave2(dt) {
     if (kiteY < obstacle_top_y) {
       isKiteMoving = false;
       resetObstacles();
+      resetBalloonX();
       phase = 2;
     }
   }
@@ -567,6 +587,7 @@ function wave2(dt) {
     if (balloonX < obstacle_left_x) {
       isBalloonMoving = false;
       resetObstacles();
+      resetBalloonX();
       phase = 3;
     }
   }
@@ -595,10 +616,70 @@ function wave2(dt) {
 
     if (balloonX < obstacle_left_x) {
       isBalloonMoving = false;
-      resetObstacles();
       phase = 1;
       currentWave = 3;
+      resetObstacles();
+      resetBalloonY();
+      resetBalloonX();
     }
+  }
+}
+
+function wave3(dt) {
+  if (birdRepeat !== 3) {
+    if (isBirdMoving === false) {
+      resetBirdY();
+      isBirdMoving = true;
+    }
+
+    if (isBirdMoving === true) {
+      moveBird(dt, 2);
+    }
+
+    if (birdX < obstacle_left_x) {
+      isBirdMoving = false;
+      birdRepeat += 1;
+    }
+  }
+
+  if (kiteRepeat !== 3) {
+    if (isKiteMoving === false) {
+      resetKiteX();
+      isKiteMoving = true;
+    }
+
+    if (isKiteMoving === true) {
+      moveKite(dt, 2);
+    }
+
+    if (kiteY < obstacle_top_y) {
+      isKiteMoving = false;
+      resetObstacles();
+      kiteRepeat += 1;
+    }
+  }
+
+  if (balloonRepeat !== 3) {
+    if (isBalloonMoving === false) {
+      resetBalloonY();
+      isBalloonMoving = true;
+    }
+
+    if (isBalloonMoving === true) {
+      moveBalloon(dt, 2.5);
+    }
+
+    if (balloonY > bottomY + 40) {
+      isBalloonMoving = false;
+      resetBalloonY();
+      resetBalloonX();
+      balloonRepeat += 1;
+    }
+  }
+
+  if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
+    currentWave = 0;
+    showVictory();
   }
 }
 
@@ -639,12 +720,16 @@ function updatePlane(dt) {
     planeX = rightX;
   }
 
-  if (currentWave === 1) {
-    wave1(dt);
-  }
-
-  if (currentWave === 2) {
-    wave2(dt);
+  switch (currentWave) {
+    case 1:
+      wave1(dt);
+      break;
+    case 2:
+      wave2(dt);
+      break;
+    case 3:
+      wave3(dt);
+      break;
   }
 
   airplane.style.top = planeY + "%";
@@ -652,6 +737,9 @@ function updatePlane(dt) {
   kite.style.top = kiteY + "%";
   bird.style.left = birdX + "%";
   balloon.style.left = balloonX + "%";
+  if (currentWave === 3) {
+    balloon.style.top = balloonY + "%";
+  }
 }
 
 function gameloop(currentTime) {
