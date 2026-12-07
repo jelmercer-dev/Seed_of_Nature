@@ -397,7 +397,7 @@ function checkCollisions() {
     ) {
       obstacle.dataset.hit = "true";
 
-      if (heartsRemaining > 1) {
+      if (heartsRemaining > 0) {
         const life = lives[lives.length - heartsRemaining];
         life
           .querySelector(".heart-red")
@@ -405,9 +405,11 @@ function checkCollisions() {
         life
           .querySelector(".heart-grey")
           .classList.replace("inactive", "active");
-        heartsRemaining -= 1;
-      } else if (heartsRemaining === 1) {
-        showGameOver();
+        heartsRemaining--;
+
+        if (heartsRemaining === 0) {
+          showGameOver();
+        }
       }
 
       break;
