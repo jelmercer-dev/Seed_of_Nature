@@ -706,7 +706,7 @@ function wave3(dt) {
     currentWave = 0;
     cropFieldAnimation();
     setTimeout(dropSeed, 3000); 
-    setTimeout(showVictory, 4000);
+    setTimeout(showVictory, 5000);
   }
 }
 
