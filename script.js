@@ -401,31 +401,27 @@ const keys = {
 };
 
 function keyHit(e, isDown) {
-  switch (e.key) {
+  switch (e.code) {
     case "ArrowUp":
-    case "W":
-    case "w":
+    case "KeyW":
       keys.up = isDown;
       e.preventDefault();
       break;
 
     case "ArrowDown":
-    case "S":
-    case "s":
+    case "KeyS":
       keys.down = isDown;
       e.preventDefault();
       break;
 
     case "ArrowLeft":
-    case "A":
-    case "a":
+    case "KeyA":
       keys.left = isDown;
       e.preventDefault();
       break;
 
     case "ArrowRight":
-    case "D":
-    case "d":
+    case "KeyD":
       keys.right = isDown;
       e.preventDefault();
       break;
@@ -446,10 +442,12 @@ function resetObstacles() {
   kiteY = 100;
 }
 function resetKiteX() {
+  kite.dataset.hit = "false"; // Allow the kite to hit again on its next pass.
   kite.style.left = planeX + "%";
 }
 
 function resetBirdY() {
+  bird.dataset.hit = "false"; // Allow the bird to hit again on its next pass.
   if (currentWave !== 3) {
     bird.style.top = planeY + "%";
   } else {
@@ -458,6 +456,7 @@ function resetBirdY() {
 }
 
 function resetBalloonY() {
+  balloon.dataset.hit = "false"; // Allow the balloon to hit again on its next pass.
   currentWave === 3
     ? (balloonY = -30)
     : (balloonY = rand(topY + 20, bottomY - 20));
@@ -560,6 +559,7 @@ function wave2(dt) {
     if (kiteY < obstacle_top_y) {
       isKiteMoving = false;
       resetObstacles();
+      bird.dataset.hit = "false"; // The bird starts another pass in phase 2.
       resetBalloonX();
       phase = 2;
     }
