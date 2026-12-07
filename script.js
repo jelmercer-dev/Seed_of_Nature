@@ -59,10 +59,58 @@ animate("balloon-instructions", balloonPics, 200);
 
 animate("keys", keyPics, 500);
 
+// Gameplay
+
+const airplane = document.querySelector(".airplane");
+const kite = document.querySelector(".kite");
+const bird = document.querySelector(".bird");
+const balloon = document.querySelector(".balloon");
+const obstacles = [kite, bird, balloon];
+const lives = document.querySelectorAll(".life");
+
+let heartsRemaining = lives.length;
+
 // Audio
 const bgMusic = new Audio("music/bgm.mp3");
 bgMusic.loop = true;
 bgMusic.volume = 0.5;
+
+// Key Manipulation and game vars
+const Xspeed = 0.4;
+const Yspeed = 0.8;
+const kiteSpeed = 0.5;
+const birdSpeed = 0.5;
+const balloonSpeed = 0.3;
+
+const bottomY = 80;
+const topY = 0;
+const leftX = topY;
+const rightX = bottomY;
+
+let planeX = 4;
+let planeY = 45;
+
+let kiteY = 100;
+kite.style.left = planeX + "%";
+let isKiteMoving = false;
+
+let birdX = 100;
+let isBirdMoving = false;
+
+let balloonX = 100;
+let balloonY = -20;
+let isBalloonMoving = false;
+
+let obstacle_left_x = -20;
+let obstacle_right_x = 120;
+let obstacle_top_y = -20;
+
+let currentWave = 1;
+let phase = 1;
+
+let birdRepeat = 0;
+let kiteRepeat = 0;
+let balloonRepeat = 0;
 
 /* BUTTONS FUNCTIONALITIES */
 
@@ -173,6 +221,29 @@ function resetGame() {
   document.querySelector(".background").classList.remove("stopped");
 
   // SAFWAN AND DENYS - RESET THE GAME STATE VARIABLES HERE
+  planeX = 4;
+  planeY = 45;
+  kiteY = 100;
+  kite.style.left = planeX + "%";
+  isKiteMoving = false;
+  birdX = 100;
+  isBirdMoving = false;
+  balloonX = 100;
+  balloonY = -20;
+  isBalloonMoving = false;
+  obstacle_left_x = -20;
+  obstacle_right_x = 120;
+  obstacle_top_y = -20;
+  currentWave = 1;
+  phase = 1;
+  birdRepeat = 0;
+  kiteRepeat = 0;
+  balloonRepeat = 0;
+  heartsRemaining = lives.length;
+  lives.forEach((life) => {
+    life.querySelector(".heart-red").classList.replace("inactive", "active");
+    life.querySelector(".heart-grey").classList.replace("active", "inactive");
+  });
 }
 
 /* VICTORY -> PLAY AGAIN */
@@ -228,18 +299,20 @@ home_game_over_button.addEventListener("click", function () {
 const testVictory = document.getElementById("testVictory");
 const cropField = document.getElementById("cropField");
 
-testVictory.addEventListener("click", function () {
+function cropFieldAnimation() {
   cropField.classList.add("arrive");
-});
+}
+
 
 /* TEST DROP SEED BUTTON */
 
 const testSeed = document.getElementById("testSeed");
 const seed = document.getElementById("seed");
 
-testSeed.addEventListener("click", function () {
+function dropSeed() {
   seed.classList.add("falling");
-});
+}
+
 
 /* VICTORY SCREEN */
 
@@ -260,13 +333,11 @@ function showVictory() {
   document.querySelector(".background").classList.add("stopped");
 }
 
-testVictoryScreen.addEventListener("click", showVictory);
 
 /* GAME OVER SCREEN */
 
 /* GAME OVER SCREEN */
 
-const testGameOverScreen = document.getElementById("testGameOverScreen");
 const gameOverScreen = document.getElementById("game-over-screen");
 
 function showGameOver() {
@@ -279,24 +350,11 @@ function showGameOver() {
   document.querySelector(".background").classList.add("stopped");
 }
 
-testGameOverScreen.addEventListener("click", showGameOver);
-
 // Randomizer
 
 function rand(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
-// Gameplay
-
-const airplane = document.querySelector(".airplane");
-const kite = document.querySelector(".kite");
-const bird = document.querySelector(".bird");
-const balloon = document.querySelector(".balloon");
-const obstacles = [kite, bird, balloon];
-const lives = document.querySelectorAll(".life");
-
-let heartsRemaining = lives.length;
 
 // Collision, hitboxes and life management
 
@@ -349,49 +407,16 @@ function checkCollisions() {
           .querySelector(".heart-grey")
           .classList.replace("inactive", "active");
         heartsRemaining--;
+
+        if (heartsRemaining === 0) {
+          showGameOver();
+        }
       }
 
       break;
     }
   }
 }
-
-// Key Manipulation and game vars
-const Xspeed = 0.4;
-const Yspeed = 0.8;
-const kiteSpeed = 0.5;
-const birdSpeed = 0.5;
-const balloonSpeed = 0.3;
-
-const bottomY = 80;
-const topY = 0;
-const leftX = topY;
-const rightX = bottomY;
-
-let planeX = 4;
-let planeY = 45;
-
-let kiteY = 100;
-kite.style.left = planeX + "%";
-let isKiteMoving = false;
-
-let birdX = 100;
-let isBirdMoving = false;
-
-let balloonX = 100;
-let balloonY = -20;
-let isBalloonMoving = false;
-
-let obstacle_left_x = -20;
-let obstacle_right_x = 120;
-let obstacle_top_y = -20;
-
-let currentWave = 1;
-let phase = 1;
-
-let birdRepeat = 0;
-let kiteRepeat = 0;
-let balloonRepeat = 0;
 
 const keys = {
   up: false,
@@ -679,7 +704,9 @@ function wave3(dt) {
 
   if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
     currentWave = 0;
-    showVictory();
+    cropFieldAnimation();
+    setTimeout(dropSeed, 3000); 
+    setTimeout(showVictory, 4000);
   }
 }
 
