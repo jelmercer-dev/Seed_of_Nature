@@ -239,6 +239,11 @@ function resetGame() {
   birdRepeat = 0;
   kiteRepeat = 0;
   balloonRepeat = 0;
+  heartsRemaining = lives.length;
+  lives.forEach((life) => {
+    life.querySelector(".heart-red").classList.replace("inactive", "active");
+    life.querySelector(".heart-grey").classList.replace("active", "inactive");
+  });
 }
 
 /* VICTORY -> PLAY AGAIN */
@@ -332,7 +337,6 @@ testVictoryScreen.addEventListener("click", showVictory);
 
 /* GAME OVER SCREEN */
 
-const testGameOverScreen = document.getElementById("testGameOverScreen");
 const gameOverScreen = document.getElementById("game-over-screen");
 
 function showGameOver() {
@@ -345,14 +349,11 @@ function showGameOver() {
   document.querySelector(".background").classList.add("stopped");
 }
 
-testGameOverScreen.addEventListener("click", showGameOver);
-
 // Randomizer
 
 function rand(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
-
 
 // Collision, hitboxes and life management
 
@@ -396,7 +397,7 @@ function checkCollisions() {
     ) {
       obstacle.dataset.hit = "true";
 
-      if (heartsRemaining > 0) {
+      if (heartsRemaining > 1) {
         const life = lives[lives.length - heartsRemaining];
         life
           .querySelector(".heart-red")
@@ -404,7 +405,9 @@ function checkCollisions() {
         life
           .querySelector(".heart-grey")
           .classList.replace("inactive", "active");
-        heartsRemaining--;
+        heartsRemaining -= 1;
+      } else if (heartsRemaining === 1) {
+        showGameOver();
       }
 
       break;
