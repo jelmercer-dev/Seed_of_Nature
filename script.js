@@ -299,18 +299,20 @@ home_game_over_button.addEventListener("click", function () {
 const testVictory = document.getElementById("testVictory");
 const cropField = document.getElementById("cropField");
 
-testVictory.addEventListener("click", function () {
+function cropFieldAnimation() {
   cropField.classList.add("arrive");
-});
+}
+
 
 /* TEST DROP SEED BUTTON */
 
 const testSeed = document.getElementById("testSeed");
 const seed = document.getElementById("seed");
 
-testSeed.addEventListener("click", function () {
+function dropSeed() {
   seed.classList.add("falling");
-});
+}
+
 
 /* VICTORY SCREEN */
 
@@ -331,7 +333,6 @@ function showVictory() {
   document.querySelector(".background").classList.add("stopped");
 }
 
-testVictoryScreen.addEventListener("click", showVictory);
 
 /* GAME OVER SCREEN */
 
@@ -703,7 +704,9 @@ function wave3(dt) {
 
   if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
     currentWave = 0;
-    showVictory();
+    cropFieldAnimation();
+    setTimeout(dropSeed, 2000); 
+    setTimeout(showVictory, 4000);
   }
 }
 
