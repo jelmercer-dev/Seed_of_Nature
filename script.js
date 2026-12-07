@@ -59,10 +59,58 @@ animate("balloon-instructions", balloonPics, 200);
 
 animate("keys", keyPics, 500);
 
+// Gameplay
+
+const airplane = document.querySelector(".airplane");
+const kite = document.querySelector(".kite");
+const bird = document.querySelector(".bird");
+const balloon = document.querySelector(".balloon");
+const obstacles = [kite, bird, balloon];
+const lives = document.querySelectorAll(".life");
+
+let heartsRemaining = lives.length;
+
 // Audio
 const bgMusic = new Audio("music/bgm.mp3");
 bgMusic.loop = true;
 bgMusic.volume = 0.5;
+
+// Key Manipulation and game vars
+const Xspeed = 0.4;
+const Yspeed = 0.8;
+const kiteSpeed = 0.5;
+const birdSpeed = 0.5;
+const balloonSpeed = 0.3;
+
+const bottomY = 80;
+const topY = 0;
+const leftX = topY;
+const rightX = bottomY;
+
+let planeX = 4;
+let planeY = 45;
+
+let kiteY = 100;
+kite.style.left = planeX + "%";
+let isKiteMoving = false;
+
+let birdX = 100;
+let isBirdMoving = false;
+
+let balloonX = 100;
+let balloonY = -20;
+let isBalloonMoving = false;
+
+let obstacle_left_x = -20;
+let obstacle_right_x = 120;
+let obstacle_top_y = -20;
+
+let currentWave = 1;
+let phase = 1;
+
+let birdRepeat = 0;
+let kiteRepeat = 0;
+let balloonRepeat = 0;
 
 /* BUTTONS FUNCTIONALITIES */
 
@@ -173,6 +221,24 @@ function resetGame() {
   document.querySelector(".background").classList.remove("stopped");
 
   // SAFWAN AND DENYS - RESET THE GAME STATE VARIABLES HERE
+  planeX = 4;
+  planeY = 45;
+  kiteY = 100;
+  kite.style.left = planeX + "%";
+  isKiteMoving = false;
+  birdX = 100;
+  isBirdMoving = false;
+  balloonX = 100;
+  balloonY = -20;
+  isBalloonMoving = false;
+  obstacle_left_x = -20;
+  obstacle_right_x = 120;
+  obstacle_top_y = -20;
+  currentWave = 1;
+  phase = 1;
+  birdRepeat = 0;
+  kiteRepeat = 0;
+  balloonRepeat = 0;
 }
 
 /* VICTORY -> PLAY AGAIN */
@@ -287,16 +353,6 @@ function rand(min, max) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-// Gameplay
-
-const airplane = document.querySelector(".airplane");
-const kite = document.querySelector(".kite");
-const bird = document.querySelector(".bird");
-const balloon = document.querySelector(".balloon");
-const obstacles = [kite, bird, balloon];
-const lives = document.querySelectorAll(".life");
-
-let heartsRemaining = lives.length;
 
 // Collision, hitboxes and life management
 
@@ -355,43 +411,6 @@ function checkCollisions() {
     }
   }
 }
-
-// Key Manipulation and game vars
-const Xspeed = 0.4;
-const Yspeed = 0.8;
-const kiteSpeed = 0.5;
-const birdSpeed = 0.5;
-const balloonSpeed = 0.3;
-
-const bottomY = 80;
-const topY = 0;
-const leftX = topY;
-const rightX = bottomY;
-
-let planeX = 4;
-let planeY = 45;
-
-let kiteY = 100;
-kite.style.left = planeX + "%";
-let isKiteMoving = false;
-
-let birdX = 100;
-let isBirdMoving = false;
-
-let balloonX = 100;
-let balloonY = -20;
-let isBalloonMoving = false;
-
-let obstacle_left_x = -20;
-let obstacle_right_x = 120;
-let obstacle_top_y = -20;
-
-let currentWave = 1;
-let phase = 1;
-
-let birdRepeat = 0;
-let kiteRepeat = 0;
-let balloonRepeat = 0;
 
 const keys = {
   up: false,
