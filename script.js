@@ -705,7 +705,7 @@ function wave3(dt) {
   if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
     currentWave = 0;
     cropFieldAnimation();
-    setTimeout(dropSeed, 2000); 
+    setTimeout(dropSeed, 3000); 
     setTimeout(showVictory, 4000);
   }
 }
