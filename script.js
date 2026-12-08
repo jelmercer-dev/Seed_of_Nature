@@ -214,7 +214,8 @@ play_button.addEventListener("click", function () {
 function resetGame() {
   // Reset the crop field, the plants and the seed to their initial state
   cropField.classList.remove("arrive");
-  seed.classList.remove("falling");
+  // forEach is a method to loop through all elements
+  seeds.forEach(seed => seed.classList.remove("falling"));
   cropPlants.classList.remove("grow");
 
   // Restart the background animation
@@ -307,10 +308,13 @@ function cropFieldAnimation() {
 /* TEST DROP SEED BUTTON */
 
 const testSeed = document.getElementById("testSeed");
-const seed = document.getElementById("seed");
+const seeds = document.querySelectorAll(".seed");
 
+// forEach is a method to loop through all elements
 function dropSeed() {
-  seed.classList.add("falling");
+    seeds.forEach(seed => {
+        seed.classList.add("falling");
+    });
 }
 
 

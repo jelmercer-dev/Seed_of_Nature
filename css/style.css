@@ -818,7 +818,7 @@ body {
 
 /* SEED */
 
-#seed {
+.seed {
     position: absolute;
     width: 2vw;
     height: auto;
@@ -832,9 +832,21 @@ body {
 }
 
 /* This will be used with JS to change the seed class to falling and then the animation will run to make the seed fall down to the crop field */
-#seed.falling {
+.seed.falling {
     visibility: visible;
-    animation: dropSeed 2s ease-in forwards;
+    animation: dropSeed 2s linear forwards;
+}
+
+.seed:nth-child(1) { animation-delay: 0s; }
+.seed:nth-child(2) { animation-delay: 0.5s; }
+.seed:nth-child(3) { animation-delay: 1s; }
+.seed:nth-child(4) { animation-delay: 1.5s; }
+.seed:nth-child(5) { animation-delay: 2s; }
+
+.airplane .seed {
+    width: 2vw;
+    max-width: 20px;
+    height: auto;
 }
 
 @keyframes dropSeed {
@@ -843,8 +855,12 @@ body {
         opacity: 1;
     }
 
+      90% {
+        opacity: 1;
+    }
+
     to {
-        transform: translateY(45vh);
+        transform: translateY(90vh);
         opacity: 0;
     }
 }
