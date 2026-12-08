@@ -48,7 +48,8 @@ body {
 .homepage,
 .settingspage,
 .ins,
-.victory-screen {
+.victory-screen,
+.confirm-popup {
     position: relative;
     z-index: 1;
     height: 100dvh;
@@ -60,7 +61,8 @@ body {
 }
 
 .homepage h1,
-.victory-screen h1 {
+.victory-screen h1,
+.confirm-popup h1 {
     font-family: "Galindo", sans-serif;
     font-size: clamp(3.4375rem, 8vw, 8.125rem);
     color: #164e44;
@@ -103,7 +105,8 @@ body {
     line-height: 1.1;
 }
 
-.home-button {
+.home-button,
+.confirm-buttons {
     grid-column: 1;
     grid-row: 2;
     display: flex;
@@ -113,7 +116,8 @@ body {
     margin: 0;
 }
 
-.home-button button {
+.home-button button,
+.confirm-buttons button {
     padding: 15px 90px;
     background-color: #ffd35a;
     border: none;
@@ -197,7 +201,8 @@ body {
 }
 
 .home-button button:hover,
-#home-btn-settings:hover {
+#home-btn-settings:hover,
+.confirm-buttons button:hover {
     background-color: #b0b5c7;
     color: #ffffff;
 }
@@ -317,40 +322,6 @@ body {
     width: 25%;
 }
 
-
-.confirm-buttons {
-    position: fixed;
-    top: 50%;
-    left: 30%;
-    display: flex;
-    justify-content: center;
-    align-self: start;
-    gap: 1.25rem;
-    margin: 0;
-}
-
-.confirm-popup h1 {
-    font-family: "Galindo", sans-serif;
-    text-align:center;
-    margin-top:20%;
-    font-size: 4.05rem;
-    font-weight: bold;
-    color: #164e44;
-    line-height: 1.1;
-}
-
-.confirm-buttons button {
-    height: 3.25rem;
-    width: 17.625rem;
-    padding: 15px 90px;
-    background-color: #ffd35a;
-    border: none;
-    border-radius: 15px;
-    color: #164e44;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-}
 .exit-popup {
     position: fixed;
     top: 50%;
@@ -906,7 +877,8 @@ body {
 
 /* VICTORY SCREEN */
 
-.victory-screen {
+.victory-screen,
+.confirm-popup {
     position: absolute;
     top: 0;
     left: 0;
