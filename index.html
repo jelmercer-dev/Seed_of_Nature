@@ -143,6 +143,7 @@
             <div class="home-button">
                 <button id="restart-btn">Play Again</button>
                 <button id="victory-home-btn">Home</button>
+                <button id="enter-name-btn">Join Winners</button>
             </div>
         </section>
         <section class="confirm-popup inactive" id="game-over-screen">
@@ -164,7 +165,7 @@
             <div class="name-input" inactive>
                 <p>Enter your name to join the winners.</p>
                 <label for="player-input">Your Name</label>
-                <input type="text" placeholder="Enter your name ....." id="player-input" name="Enter Name">
+                <input type="text" placeholder="Enter your name ....." id="player-input" name="Enter Name" maxlength="15" required>
             </div>
             <div class="playername-buttons">
                 <button id="home-btn-playername">Go Back</button>
@@ -172,7 +173,7 @@
             </div>
         </section>
         <section class="winnername inactive" id="winners-popup">
-            <h1>Congratulations!</h1>
+            <h1 id="winner-title">Congratulations!</h1>
             <div class="winnername-content">
                 <p>Players who have completed the adventure.</p>
                 <img class="golden-cup" src="./images/cup/Golden-cup.png" alt="Golden Cup">
@@ -181,6 +182,9 @@
                 <span>First Player</span>
                 <span>Second Player</span>
                 <span>Third Player</span>
+            </div>
+            <div class="playername-buttons">
+                <button id="winner-home-btn">Home</button>
             </div>
         </section>
     </div>

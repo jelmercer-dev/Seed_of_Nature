@@ -159,6 +159,10 @@ const play_again_button = document.querySelector("#restart-btn");
 const home_victory_button = document.querySelector("#victory-home-btn");
 const play_again_game_over_button = document.querySelector("#playagain-btn");
 const home_game_over_button = document.querySelector("#exit-btn");
+const home_playername_button = document.querySelector("#home-btn-playername");
+const submit_name_button = document.querySelector("#submit-name-btn");
+const winner_home_button = document.querySelector("#winner-home-btn");
+const enter_name_button = document.querySelector("#enter-name-btn");
 
 /* SELECTION OF SCREENS */
 
@@ -169,6 +173,62 @@ const setting = document.querySelector("#settingspage");
 const start_home = document.querySelector("#start-home-page");
 const home_victory = document.querySelector("#victory-screen");
 const game_over = document.querySelector("#game-over-screen");
+const playername_screen = document.querySelector("#playername");
+const winners_popup = document.querySelector("#winners-popup");
+const player_input = document.querySelector("#player-input");
+const winner_title = document.querySelector("#winner-title");
+const winnername_list = document.querySelector("#winnername-list");
+
+let winners = JSON.parse(localStorage.getItem("winners") || "[]");
+
+function renderWinners() {
+  const slots = winnername_list.querySelectorAll("span");
+
+  slots.forEach((slot, index) => {
+    slot.textContent = winners[index] || "-";
+  });
+}
+
+renderWinners();
+
+enter_name_button.addEventListener("click", function () {
+  home_victory.classList.replace("active", "inactive");
+  playername_screen.classList.replace("inactive", "active");
+  player_input.focus();
+});
+
+home_playername_button.addEventListener("click", function () {
+  playername_screen.classList.replace("active", "inactive");
+  home_victory.classList.replace("inactive", "active");
+});
+
+function savePlayerName() {
+  const playerName = player_input.value;
+
+  if (!playerName) {
+    player_input.setCustomValidity("Please enter your name.");
+    player_input.reportValidity();
+    return;
+  }
+
+  winners = [playerName, ...winners.filter(name => name !== playerName)].slice(0, 3);
+  localStorage.setItem("winners", JSON.stringify(winners));
+  renderWinners();
+
+
+  playername_screen.classList.replace("active", "inactive");
+  winners_popup.classList.replace("inactive", "active");
+  player_input.value = "";
+}
+
+submit_name_button.addEventListener("click", savePlayerName);
+
+
+winner_home_button.addEventListener("click", function () {
+  winners_popup.classList.replace("active", "inactive");
+  resetGame();
+  home_page.classList.replace("inactive", "active");
+});
 
 /* FIRST -> HOME */
 
@@ -464,6 +524,7 @@ const keys = {
 };
 
 function keyHit(e, isDown) {
+
   switch (e.code) {
     case "ArrowUp":
     case "KeyW":
