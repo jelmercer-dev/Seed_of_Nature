@@ -23,6 +23,11 @@ airplanePics = [
   "images/airplane/airplane_propeller_2.png",
 ];
 
+airplaneSeedsPics = [
+  "images/airplane/aligned-airplane-seeds-1.png",
+  "images/airplane/aligned-airplane-seeds-2.png"
+];
+
 birdPics = [
   "images/bird/bird_wing_down.png",
   "images/bird/bird_wing_middle.png",
@@ -44,10 +49,10 @@ balloonPics = [
   "images/balloon/balloon_center.png",
 ];
 
-keyPics = ["images/keys/keys-1.png", "images/keys/keys-2.png"];
+keyPics = ["images/keys/arrow-keys.png", "images/keys/wasd.png"];
 
 animate("airplane-game", airplanePics, 150);
-animate("airplane-seeds-instructions", airplanePics, 150);
+animate("airplane-seeds-instructions", airplaneSeedsPics, 150);
 
 animate("bird", birdPics, 200);
 animate("kite", kitePics, 200);
