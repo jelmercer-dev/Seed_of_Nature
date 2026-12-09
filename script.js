@@ -29,8 +29,7 @@ function blink(objectID, speed_of_animation, duration) {
     if (visible) {
       image_to_blink.style.opacity = "0";
       visible = false;
-    }
-    else {
+    } else {
       image_to_blink.style.opacity = "1";
       visible = true;
     }
@@ -50,7 +49,7 @@ airplanePics = [
 
 airplaneSeedsPics = [
   "images/airplane/aligned-airplane-seeds-1.png",
-  "images/airplane/aligned-airplane-seeds-2.png"
+  "images/airplane/aligned-airplane-seeds-2.png",
 ];
 
 birdPics = [
@@ -211,10 +210,12 @@ function savePlayerName() {
     return;
   }
 
-  winners = [playerName, ...winners.filter(name => name !== playerName)].slice(0, 3);
+  winners = [
+    playerName,
+    ...winners.filter((name) => name !== playerName),
+  ].slice(0, 3);
   localStorage.setItem("winners", JSON.stringify(winners));
   renderWinners();
-
 
   playername_screen.classList.replace("active", "inactive");
   winners_popup.classList.replace("inactive", "active");
@@ -222,7 +223,6 @@ function savePlayerName() {
 }
 
 submit_name_button.addEventListener("click", savePlayerName);
-
 
 winner_home_button.addEventListener("click", function () {
   winners_popup.classList.replace("active", "inactive");
@@ -305,7 +305,7 @@ function resetGame() {
   // Reset the crop field, the plants and the seed to their initial state
   cropField.classList.remove("arrive");
   // forEach is a method to loop through all elements
-  seeds.forEach(seed => seed.classList.remove("falling"));
+  seeds.forEach((seed) => seed.classList.remove("falling"));
   cropPlants.classList.remove("grow");
 
   // Restart the background animation
@@ -394,7 +394,6 @@ function cropFieldAnimation() {
   cropField.classList.add("arrive");
 }
 
-
 /* TEST DROP SEED BUTTON */
 
 const testSeed = document.getElementById("testSeed");
@@ -402,11 +401,10 @@ const seeds = document.querySelectorAll(".seed");
 
 // forEach is a method to loop through all elements
 function dropSeed() {
-    seeds.forEach(seed => {
-        seed.classList.add("falling");
-    });
+  seeds.forEach((seed) => {
+    seed.classList.add("falling");
+  });
 }
-
 
 /* VICTORY SCREEN */
 
@@ -426,7 +424,6 @@ function showVictory() {
 
   document.querySelector(".background").classList.add("stopped");
 }
-
 
 /* GAME OVER SCREEN */
 
@@ -524,6 +521,9 @@ const keys = {
 };
 
 function keyHit(e, isDown) {
+  if (currentWave === 0) {
+    return;
+  }
 
   if(currentWave === 0) {
     return;
@@ -558,9 +558,12 @@ function keyHit(e, isDown) {
 
 document.addEventListener("keydown", (e) => keyHit(e, true));
 document.addEventListener("keyup", (e) => keyHit(e, false));
+
 window.addEventListener("blur", () => {
   keys.up = false;
   keys.down = false;
+  keys.left = false;
+  keys.right = false;
 });
 
 // Position reset for obstacles at the end of the wave
@@ -585,9 +588,7 @@ function resetBirdY() {
 
 function resetBalloonY() {
   balloon.dataset.hit = "false"; // Allow the balloon to hit again on its next pass.
-  currentWave === 3
-    ? (balloonY = -30)
-    : (balloonY = rand(topY + 20, bottomY - 20));
+  currentWave === 3 ? (balloonY = -30) : (balloonY = rand(topY + 10, bottomY));
 }
 
 function resetBalloonX() {
@@ -808,7 +809,7 @@ function wave3(dt) {
   if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
     currentWave = 0;
     cropFieldAnimation();
-    setTimeout(dropSeed, 3000); 
+    setTimeout(dropSeed, 3000);
     setTimeout(showVictory, 5000);
   }
 }
@@ -867,9 +868,7 @@ function updatePlane(dt) {
   kite.style.top = kiteY + "%";
   bird.style.left = birdX + "%";
   balloon.style.left = balloonX + "%";
-  if (currentWave === 3) {
-    balloon.style.top = balloonY + "%";
-  }
+  balloon.style.top = balloonY + "%";
 }
 
 function gameloop(currentTime) {
