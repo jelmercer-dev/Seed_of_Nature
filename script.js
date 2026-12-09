@@ -525,6 +525,10 @@ const keys = {
 
 function keyHit(e, isDown) {
 
+  if(currentWave === 0) {
+    return;
+  }
+
   switch (e.code) {
     case "ArrowUp":
     case "KeyW":
