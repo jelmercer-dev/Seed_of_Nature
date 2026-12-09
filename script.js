@@ -18,6 +18,31 @@ function animate(objectID, all_frames, speed_of_animation) {
   }, speed_of_animation);
 }
 
+// Airplane blinking animation for when it hits an obstacle
+
+function blink(objectID, speed_of_animation, duration) {
+  const image_to_blink = document.getElementById(objectID);
+
+  let visible = true;
+
+  const animation = setInterval(() => {
+    if (visible) {
+      image_to_blink.style.opacity = "0";
+      visible = false;
+    }
+    else {
+      image_to_blink.style.opacity = "1";
+      visible = true;
+    }
+  }, speed_of_animation);
+
+  setTimeout(() => {
+    // clearInterval is a built-in JavaScript function that stops the execution of a function that was set to run at specified intervals using setInterval. In this case, it stops the blinking animation after the specified duration.
+    clearInterval(animation);
+    image_to_blink.style.opacity = "1";
+  }, duration);
+}
+
 airplanePics = [
   "images/airplane/airplane_propeller_1.png",
   "images/airplane/airplane_propeller_2.png",
@@ -419,6 +444,10 @@ function checkCollisions() {
 
         if (heartsRemaining === 0) {
           showGameOver();
+        }
+        // Added by Karo to make the airplane blink when it hits an obstacle, but only if there are still lives remaining.
+        else {
+          blink("airplane-game", 150, 1500);
         }
       }
 
