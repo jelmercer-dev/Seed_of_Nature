@@ -412,6 +412,14 @@ body {
     margin-bottom: 2.5rem;
 }
 
+.name-input .api-error,
+.winnername .api-error {
+    color: #b00020;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0.75rem 0;
+}
+
 .name-input input {
     width: 72%;
     height: 2.75rem;

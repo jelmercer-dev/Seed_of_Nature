@@ -166,6 +166,7 @@
                 <p>Enter your name to join the winners.</p>
                 <label for="player-input">Your Name</label>
                 <input type="text" placeholder="Enter your name ....." id="player-input" name="Enter Name" maxlength="25" required>
+                <p class="api-error" id="name-save-error" role="alert" hidden>Could not save your name. Please try again.</p>
             </div>
             <div class="playername-buttons">
                 <button id="home-btn-playername">Go Back</button>
@@ -178,6 +179,7 @@
                 <p>Players who have completed the adventure.</p>
                 <img class="golden-cup" src="./images/cup/Golden-cup.png" alt="Golden Cup">
             </div>
+            <p class="api-error" id="winners-load-error" role="alert" hidden>Could not load winners from the server.</p>
             <div class="winnername-list" id="winnername-list">
                 <span>First Player</span>
                 <span>Second Player</span>

@@ -177,9 +177,13 @@ const winners_popup = document.querySelector("#winners-popup");
 const player_input = document.querySelector("#player-input");
 const winner_title = document.querySelector("#winner-title");
 const winnername_list = document.querySelector("#winnername-list");
+const name_save_error = document.querySelector("#name-save-error");
+const winners_load_error = document.querySelector("#winners-load-error");
 
-let winners = JSON.parse(localStorage.getItem("winners") || "[]");
+// the list of winner names returned by the server.
+let winners = [];
 
+// Update the displayed winner slots from the winners array.
 function renderWinners() {
   const slots = winnername_list.querySelectorAll("span");
 
@@ -188,21 +192,44 @@ function renderWinners() {
   });
 }
 
-renderWinners();
+// Load the shared winner list from the server.
+async function loadWinners() {
+  try {
+    const response = await fetch("/api/winners");
+    const data = await response.json();
 
+    if (!response.ok) {
+      throw new Error(data.error);
+    }
+
+    winners = data.winners;
+    renderWinners();
+  } catch (error) {
+    console.error("Failed to load winners:", error);
+    winners_load_error.hidden = false;
+  }
+}
+
+renderWinners();
+loadWinners();
+
+// Open the name-entry screen from the victory screen.
 enter_name_button.addEventListener("click", function () {
   home_victory.classList.replace("active", "inactive");
   playername_screen.classList.replace("inactive", "active");
   player_input.focus();
 });
 
+// Return to the victory screen without saving a name.
 home_playername_button.addEventListener("click", function () {
   playername_screen.classList.replace("active", "inactive");
   home_victory.classList.replace("inactive", "active");
 });
 
-function savePlayerName() {
-  const playerName = player_input.value;
+// Validate the entered name, save it, and show the winners screen.
+async function savePlayerName() {
+  const playerName = player_input.value.trim();
+  name_save_error.hidden = true;
 
   if (!playerName) {
     player_input.setCustomValidity("Please enter your name.");
@@ -210,20 +237,38 @@ function savePlayerName() {
     return;
   }
 
-  winners = [
-    playerName,
-    ...winners.filter((name) => name !== playerName),
-  ].slice(0, 3);
-  localStorage.setItem("winners", JSON.stringify(winners));
-  renderWinners();
+  try {
+    const response = await fetch("/api/winners", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: playerName }),
+    });
+    const data = await response.json();
 
-  playername_screen.classList.replace("active", "inactive");
-  winners_popup.classList.replace("inactive", "active");
-  player_input.value = "";
+    if (!response.ok) {
+      throw new Error(data.error);
+    }
+
+    winners = data.winners;
+    renderWinners();
+    winners_load_error.hidden = true;
+    playername_screen.classList.replace("active", "inactive");
+    winners_popup.classList.replace("inactive", "active");
+    player_input.value = "";
+  } catch (error) {
+    console.error("Failed to save winner name:", error);
+    name_save_error.hidden = false;
+  }
 }
+
+player_input.addEventListener("input", function () {
+  player_input.setCustomValidity("");
+  name_save_error.hidden = true;
+});
 
 submit_name_button.addEventListener("click", savePlayerName);
 
+// Close the winners screen and return to the home page.
 winner_home_button.addEventListener("click", function () {
   winners_popup.classList.replace("active", "inactive");
   resetGame();
@@ -522,10 +567,6 @@ const keys = {
 
 function keyHit(e, isDown) {
   if (currentWave === 0) {
-    return;
-  }
-
-  if(currentWave === 0) {
     return;
   }
 
