@@ -38,8 +38,10 @@
             </div>
     </div>
     <main>
-        <section class="settingspage active" id="start-home-page">
-            <div class="settings">
+        <section class="startpage active" id="start-home-page">
+            <div class="start">
+                <h1>Your adventure begins now!</h1>
+                <p>Fly through the sky and bring nature to life. Every seed you plant makes the world a little greener.</p>
                 <div class = "set-button">
                     <button id="start-home-btn">Start</button>
                 </div>
@@ -163,9 +165,8 @@
         <section class="playername inactive" id="playername">
             <h1>Great job! </h1>
             <div class="name-input" inactive>
-                <p>Enter your name to join the winners.</p>
-                <label for="player-input">Your Name</label>
-                <input type="text" placeholder="Enter your name ....." id="player-input" name="Enter Name" maxlength="25" required>
+                <h3>Enter your name to join the winners.</h3>
+                <input type="text" placeholder="Enter your name here" id="player-input" name="Enter Name" maxlength="25" required>
                 <p class="api-error" id="name-save-error" role="alert" hidden>Could not save your name. Please try again.</p>
             </div>
             <div class="playername-buttons">
@@ -181,6 +182,9 @@
             </div>
             <p class="api-error" id="winners-load-error" role="alert" hidden>Could not load winners from the server.</p>
             <div class="winnername-list" id="winnername-list">
+                <label for="First">1</label>
+                <label for="Second">2</label>
+                <label for="Third">3</label>
                 <span>First Player</span>
                 <span>Second Player</span>
                 <span>Third Player</span>

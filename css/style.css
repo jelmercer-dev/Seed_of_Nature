@@ -116,9 +116,11 @@ body {
     margin: 0;
 }
 
+.startpage button,
 .home-button button,
 .confirm-buttons button {
     padding: 15px 90px;
+    font-family: "Galindo", sans-serif;
     background-color: #ffd35a;
     border: none;
     border-radius: 15px;
@@ -127,6 +129,34 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+.startpage {
+    position: fixed;
+    top: 23%;
+    left: 28%;
+    padding: 2.5rem 3%;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 20rem;
+    background-color: #f0ebe9;
+    border: none;
+    border-radius: 1.25rem;
+
+}
+.startpage p {
+    font-family: "Galindo", sans-serif;
+    font-size: large;
+    color: #164e44;
+    text-align: center;
+}
+
+.startpage h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-bottom: 0;
+}
+
 
 /* SETTINGS PAGE RULES */
 
@@ -141,6 +171,13 @@ body {
     border: none;
     border-radius: 1.25rem;
 
+}
+.settings p {
+    font-family: "Galindo", sans-serif;
+    font-size: large;
+    color: #164e44;
+    text-align: center;
+    margin-top: 20%;
 }
 
 .settings h1 {
@@ -200,6 +237,7 @@ body {
     font-size: 1.25rem;
 }
 
+#start-home-btn:hover,
 .home-button button:hover,
 #home-btn-settings:hover,
 .confirm-buttons button:hover {
@@ -222,8 +260,14 @@ body {
 }
 
 #keys,
-.obstacles-instructions,
 #airplane-seeds-instructions {
+    height: 12.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    max-width: 70%;
+}
+
+.obstacles-instructions {
     height: 12.5rem;
     flex-shrink: 0;
     object-fit: contain;
@@ -404,12 +448,18 @@ body {
 
 }
 
+.name-input h3 {
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+}
+
 .name-input p {
     font-size: 1.25rem;
     color: #50796a;
     line-height: 1.5;
     margin-top: 0;
-    margin-bottom: 2.5rem;
 }
 
 .name-input .api-error,
@@ -421,7 +471,7 @@ body {
 }
 
 .name-input input {
-    width: 72%;
+    width: 80%;
     height: 2.75rem;
     text-align:center;
     border-radius: 2rem;
@@ -436,26 +486,25 @@ body {
 .playername-buttons {
     display: flex;
     justify-content: center;
-    align-items: center;
-    width: 100%;
-    gap: 4%;
-    margin-top: 3.5rem;
+    align-items: space-between;
+    gap: 1.25rem;
 }
 
 .playername-buttons button {
-    flex: 1;
-    min-width: 0;
+    min-width: 50%;
     min-height: 3.5rem;
-    padding: 0.75rem 1rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
     border-radius: 2rem;
     font-family: "Galindo", sans-serif;
-    font-size: clamp(0.9rem, 2vw, 1.25rem);
+    font-size: clamp(0.9rem, 2.5vw, 1.25rem);
     background-color: #ffd35a;
+    color: #164e44;
     border: none;
     font-weight: bold;
     cursor: pointer;
 }
-
+#winner-home-btn:hover,
 #home-btn-playername:hover,
 #submit-name-btn:hover {
     background-color: #b0b5c7;
@@ -495,13 +544,12 @@ body {
 }
 
 .winnername-list {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.9375rem;
+    /* position: relative; */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
     margin-top: 2rem;
-    padding: 3.5rem 1.5rem 2rem;
+    padding: 1.5rem 1.5rem 2rem;
     background-color: #edf2df;
     border: 2px solid #b5c59d;
     border-radius: 2rem;
@@ -515,6 +563,14 @@ body {
     height: auto;
 }
 
+.winnername-list label {
+    padding: 0.75rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: #164e44;
+    text-align: center;
+
+}
 .winnername-list span {
     display: flex;
     align-items: center;
