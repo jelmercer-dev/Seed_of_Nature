@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seed of Nature</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href= "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Galindo&family=Italianno&display=swap" rel="stylesheet" >
+    <script src="script.js" defer></script>
+    <link rel="icon" type="image/png" href="./images/airplane/airplane_propeller_1.png">
+    <link rel="cup" type="image/png" href="./images/cup/Golden-cup.png">
+  </head>
+  <body>
+    <div class="background">
+            <div class="clouds">
+                <img src="images/background/cloud.png" class="cloud cloud-1" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-2" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-3" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-4" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-5" alt="Cloud">
+                <img src="images/background/cloud.png" class="cloud cloud-6" alt="Cloud">
+            </div>
+            <div class="hills"></div> <!-- The whole logic to run the picture is in CSS -->
+            <div class="ground"></div> <!-- This is used to create the ground through CSS -->
+
+            <!-- Used during the victory display -->
+            <div class="crop-field" id="cropField">
+                <div class="crop-plants" id="cropPlants">
+                    <img src="images/plants/plant-1.png" class="plant plant-1" alt="Plant">
+                    <img src="images/plants/plant-2.png" class="plant plant-2" alt="Plant">
+                    <img src="images/plants/plant-3.png" class="plant plant-3" alt="Plant">
+                    <img src="images/plants/plant-4.png" class="plant plant-4" alt="Plant">
+                    <img src="images/plants/plant-1.png" class="plant plant-5" alt="Plant">
+                    <img src="images/plants/plant-2.png" class="plant plant-6" alt="Plant">
+                    <img src="images/plants/plant-3.png" class="plant plant-7" alt="Plant">
+                    <img src="images/plants/plant-4.png" class="plant plant-8" alt="Plant">
+                </div>
+            </div>
+    </div>
+    <main>
+        <section class="startpage active" id="start-home-page">
+            <div class="start">
+                <h1>Your adventure begins now!</h1>
+                <p>Fly through the sky and bring nature to life. Every seed you plant makes the world a little greener.</p>
+                <div class = "set-button">
+                    <button id="start-home-btn">Start</button>
+                </div>
+            </div>
+        </section>
+        <section class = "homepage inactive" id="homepage">
+            <h1>Seed of Nature</h1>
+            <div class = "home-button">
+                <button id="start-btn">Start Game</button>
+                <button id="setting-btn">Settings</button>
+            </div>
+        </section>
+        <section class="settingspage inactive" id="settingspage">
+            <div class="settings">
+                <h1>Settings</h1>
+                <h2>Volume</h2>
+                <div class="volume-control">
+                    <button id="mute-btn">🔇</button>
+                    <input type="range"
+                        id="volume"
+                        min="0"
+                        max="100">
+                    <button id="max-btn">🔊</button>
+                </div>
+                <div class = "set-button">
+                    <button id="home-btn-settings">← Back</button>
+                </div>
+            </div>
+        </section>
+        <section class="ins inactive" id="instructions">
+            <h1>Ready for takeoff?</h1>
+            <div class="steps">
+                <div>
+                    <h2>01</h2>
+                    <img id="keys" alt="Keys">
+                    <h3>Take control</h3>
+                    <p>Use your keyboard to fly around.</p>
+                </div>
+                <div>
+                    <h2>02</h2>
+                    <div class="obstacles-instructions">
+                        <img id="bird-instructions" alt="Bird">
+                        <img id="kite-instructions" alt="Kite">
+                        <img id="balloon-instructions" alt="Balloon">
+                    </div>
+                    <h3> Avoid obstacles </h3>
+                    <p>Try to avoid obstacles to keep your journey going.</p>
+                </div>
+                <div>
+                    <h2>03</h2>
+                    <img id="airplane-seeds-instructions" alt="Airplane dropping seeds">
+                    <h3>Flight complete</h3>
+                    <p> Finish your flight and drop the seeds.</p>
+                </div>
+            </div>
+            <div class = "step-button">
+                <button id="home-btn">← Back</button>
+                <button id="play-btn">Play  →</button>
+            </div>
+        </section>
+        <section class="game-screen inactive" id="game-screen">
+            <div class="game-box">
+                <div class="airplane">
+                    <img id="airplane-game" alt="Airplane">
+
+                    <img src="images/seed/seed.png" class="seed" alt="Seed"> <!-- This positioned inside the airplane to use the airplane position to position the seed -->
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                    <img src="images/seed/seed.png" class="seed" alt="Seed">
+                </div>
+                <div class="bird">
+                    <img id="bird" alt="Bird">
+                </div>
+                <div class="kite">
+                    <img id="kite" alt="Kite">
+                </div>
+                <div class="balloon">
+                    <img id="balloon" alt="Hot air balloon">
+                </div>
+                <div class="lives">
+                    <span class="life">
+                        <img class="heart heart-red active" src="images/hearts/heart-red.png" alt="Life">
+                        <img class="heart heart-grey inactive" src="images/hearts/heart-grey.png" alt="Lost life">
+                    </span>
+                    <span class="life">
+                        <img class="heart heart-red active" src="images/hearts/heart-red.png" alt="Life">
+                        <img class="heart heart-grey inactive" src="images/hearts/heart-grey.png" alt="Lost life">
+                    </span>
+                    <span class="life">
+                        <img class="heart heart-red active" src="images/hearts/heart-red.png" alt="Life">
+                        <img class="heart heart-grey inactive" src="images/hearts/heart-grey.png" alt="Lost life">
+                    </span>
+        </section>
+        <section class="victory-screen inactive" id="victory-screen">
+            <h1>Mission Completed!</h1>
+            <div class="home-button">
+                <button id="restart-btn">Play Again</button>
+                <button id="victory-home-btn">Home</button>
+                <button id="enter-name-btn">Join Winners</button>
+            </div>
+        </section>
+        <section class="confirm-popup inactive" id="game-over-screen">
+            <h1>Game over. Try again!</h1>
+            <div class="confirm-buttons">
+                <button id="playagain-btn">Play Again</button>
+                <button id="exit-btn">Exit</button>
+            </div>
+        </section>
+        <section class="exit-popup inactive" id="exit-popup">
+            <h1>Are you sure you<br>want to exit?</h1>
+            <div class="exit-buttons">
+                <button id="continue-btn">Yes</button>
+                <button id="confirm-exit-btn">Go back</button>
+            </div>
+        </section>
+        <section class="playername inactive" id="playername">
+            <h1>Great job! </h1>
+            <div class="name-input" inactive>
+                <h3>Enter your name to join the winners.</h3>
+                <input type="text" placeholder="Enter your name here" id="player-input" name="Enter Name" maxlength="25" required>
+                <p class="api-error" id="name-save-error" role="alert" hidden>Could not save your name. Please try again.</p>
+            </div>
+            <div class="playername-buttons">
+                <button id="home-btn-playername">Go Back</button>
+                <button id="submit-name-btn">Save</button>
+            </div>
+        </section>
+        <section class="winnername inactive" id="winners-popup">
+            <h1 id="winner-title">Congratulations!</h1>
+            <div class="winnername-content">
+                <p>Players who have completed the adventure.</p>
+                <img class="golden-cup" src="./images/cup/Golden-cup.png" alt="Golden Cup">
+            </div>
+            <p class="api-error" id="winners-load-error" role="alert" hidden>Could not load winners from the server.</p>
+            <div class="winnername-list" id="winnername-list">
+                <label for="First">1</label>
+                <label for="Second">2</label>
+                <label for="Third">3</label>
+                <span>First Player</span>
+                <span>Second Player</span>
+                <span>Third Player</span>
+            </div>
+            <div class="playername-buttons">
+                <button id="winner-home-btn">Home</button>
+            </div>
+        </section>
+    </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1084 @@
+/* GENERAL RULES */
+
+ /* Hide screen that have this class */
+.inactive {
+    display: none;
+}
+
+/* Shows the screen that has this class */
+.active {
+    display: block;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.background {
+    /* Background fills the entire game container */
+    position: fixed;
+    /* Inset 0 makes this cover the entire screen */
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    /* To make the extra parts of the upcoming ground with the crop field to be hidden */
+    overflow: hidden;
+
+    background: linear-gradient(
+        to bottom,
+        #BFE8F5 0%,
+        #D8F2FA 65%,
+        #EAF8FB 100%
+    );
+
+    z-index: -1;
+}
+
+/* HOME PAGE RULES */
+
+.homepage {
+    margin-top: 0;
+}
+
+.homepage,
+.settingspage,
+.ins,
+.victory-screen,
+.confirm-popup {
+    position: relative;
+    z-index: 1;
+    height: 100dvh;
+    box-sizing: border-box;
+
+    place-items: center;
+    place-content: center;
+    overflow: hidden;
+}
+
+.homepage h1,
+.victory-screen h1,
+.confirm-popup h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(3.4375rem, 8vw, 8.125rem);
+    color: #164e44;
+}
+
+.home {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 4.375rem auto auto;
+    column-gap: 1.875rem;
+    row-gap: 1.25rem;
+    align-items: center;
+}
+
+.home-img {
+    grid-column: 2;
+    grid-row: 1/2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.home-img img {
+    width: 100%;
+    max-width: 37.5rem;
+    height: auto;
+}
+
+.home-content {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: end;
+}
+
+.home-content p {
+    font-family: "Galindo", sans-serif;
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #164e44;
+    line-height: 1.1;
+}
+
+.home-button,
+.confirm-buttons {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    justify-content: center;
+    align-self: start;
+    gap: 1.25rem;
+    margin: 0;
+}
+
+.startpage button,
+.home-button button,
+.confirm-buttons button {
+    padding: 15px 90px;
+    font-family: "Galindo", sans-serif;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 15px;
+    color: #164e44;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.startpage {
+    position: fixed;
+    top: 23%;
+    left: 28%;
+    padding: 2.5rem 3%;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 20rem;
+    background-color: #f0ebe9;
+    border: none;
+    border-radius: 1.25rem;
+
+}
+.startpage p {
+    font-family: "Galindo", sans-serif;
+    font-size: large;
+    color: #164e44;
+    text-align: center;
+}
+
+.startpage h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+
+/* SETTINGS PAGE RULES */
+
+.settings {
+    padding: 2.5rem 5%;
+    align-items: center;
+    align-content: center;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 25rem;
+    background-color: #f0ebe9;
+    border: none;
+    border-radius: 1.25rem;
+
+}
+.settings p {
+    font-family: "Galindo", sans-serif;
+    font-size: large;
+    color: #164e44;
+    text-align: center;
+    margin-top: 20%;
+}
+
+.settings h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-top: auto;
+}
+
+.settings h2 {
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.5625rem;
+    font-weight: bold;
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 0.9375rem;
+    margin-top: 1.5625rem;
+}
+
+#volume {
+    width: 100%;
+    accent-color: #397E62;
+    cursor: pointer;
+}
+
+.volume-control button {
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    cursor: pointer;
+}
+
+.set-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 3.125rem;
+    width: 100%;
+
+}
+
+.set-button button {
+    width: 50%;
+    min-height: 3.75rem;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 1.25rem;
+    color: #164e44;
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+#start-home-btn:hover,
+.home-button button:hover,
+#home-btn-settings:hover,
+.confirm-buttons button:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
+/* INSTRUCTIONS PAGE RULES */
+
+.ins h1 {
+    font-family: "Galindo", sans-serif;
+    color:#164e44;
+    font-size: clamp(2rem, 4vw, 2.875rem);
+}
+
+.steps h2 {
+    font-family: "Galindo", sans-serif;
+    color:#164e44;
+    font-size: 1.25rem;
+}
+
+#keys,
+#airplane-seeds-instructions {
+    height: 12.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    max-width: 70%;
+}
+
+.obstacles-instructions {
+    height: 12.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    max-width: 100%;
+}
+.steps h3 {
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+    font-size: 1.125rem;
+    margin-top: 0.625rem;
+    margin-bottom: 0.3125rem;
+    text-align: center;
+}
+
+.steps p {
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+    font-size: 1rem;
+    text-align: center;
+    line-height: 1.4;
+    margin-top: 0.625rem;
+}
+
+.steps {
+    display: flex;
+    justify-content: center;
+    gap: clamp(1rem, 5vw, 5rem);
+    flex-wrap: wrap;
+    width: 90vw;
+}
+
+.steps > div {
+    display: flex;
+    flex-direction: column;
+    background-color: #f6f5f4;
+    width: 28%;
+    min-height: 26.25rem;
+    padding: 0.625rem;
+    box-sizing: border-box;
+    border-radius: 0.9375rem;
+    align-items: center;
+}
+
+.steps .obstacles-instructions {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 12.5rem;
+    gap: 5%;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.steps .obstacles-instructions img {
+    width: 25%;
+    height: 4.375rem;
+    object-fit: contain;
+    margin: 0;
+}
+.step-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 5%;
+    box-sizing: border-box;
+    margin-top: 1.875rem;
+}
+
+.step-button button {
+    font-family: "Galindo", sans-serif;
+    width: 25%;
+    max-width: 13.75rem;
+    min-height: 3.125rem;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 1.25rem;
+    color: #164e44;
+    font-weight: bold;
+    font-size: 1.125rem;
+    margin-top: 1.875rem;
+    cursor: pointer;
+
+}
+
+#play-btn:hover,
+#home-btn:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
+#bird-instructions, #kite-instructions, #balloon-instructions {
+    width: 25%;
+}
+
+.exit-popup {
+    position: fixed;
+    top: 23%;
+    left: 28%;
+    padding: 2.5rem 5%;
+    align-content: center;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 25rem;
+    background-color: #f0ebe9;
+    border-radius: 1.25rem;
+}
+
+.exit-popup h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-top: auto;
+}
+
+.exit-buttons {    
+    display: flex;
+    justify-content: center;
+    margin-top: 3.125rem;
+    width: 100%;
+    gap: 4%
+
+}
+
+.exit-buttons button {
+    width: 50%;
+    min-height: 3.75rem;
+    background-color: #ffd35a;
+    border: none;
+    border-radius: 1.25rem;
+    color: #164e44;
+    font-weight: bold;
+    font-size: 1.25rem;
+}
+
+
+#continue-btn:hover,
+#confirm-exit-btn:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
+.playername {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 45rem;
+    min-height: 25rem;
+    padding: 2rem 3rem;
+    box-sizing: border-box;
+    background-color: #f8f6ed;
+    border-radius: 2rem;
+    border: 1px solid #d5ddcf;
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+}
+
+.playername h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    text-align: center;
+}
+
+.name-input {
+    width: 100%;
+    color: #164e44;
+    text-align: center;
+    font-size: 1.25rem;
+
+}
+
+.name-input h3 {
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+}
+
+.name-input p {
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+}
+
+.name-input .api-error,
+.winnername .api-error {
+    color: #b00020;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0.75rem 0;
+}
+
+.name-input input {
+    width: 80%;
+    height: 2.75rem;
+    text-align:center;
+    border-radius: 2rem;
+    padding-left: 1rem;
+    border: none;
+    border-radius: 1.25rem;
+    font-size: 1.25rem;
+    font-family: "Galindo", sans-serif;
+    color: #164e44;
+}
+
+.playername-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: space-between;
+    gap: 1.25rem;
+}
+
+.playername-buttons button {
+    min-width: 50%;
+    min-height: 3.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 2rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2.5vw, 1.25rem);
+    background-color: #ffd35a;
+    color: #164e44;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+#winner-home-btn:hover,
+#home-btn-playername:hover,
+#submit-name-btn:hover {
+    background-color: #b0b5c7;
+    color: #ffffff;
+}
+
+.winnername {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem;
+    width: 90%;
+    max-width: 45rem;
+    min-height: 25rem;
+    box-sizing: border-box;
+    background-color: #f8f6ed;
+    border: 1px solid #d5ddcf;
+    border-radius: 2rem;
+}
+
+.winnername h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.winnername p {
+    font-family: "Galindo", sans-serif;
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+    margin-bottom: 3rem;
+}
+
+.winnername-list {
+    /* position: relative; */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
+    margin-top: 2rem;
+    padding: 1.5rem 1.5rem 2rem;
+    background-color: #edf2df;
+    border: 2px solid #b5c59d;
+    border-radius: 2rem;
+}
+
+.golden-cup {
+    position: absolute;
+    top: 2rem;
+    right: 2rem;
+    width: 25%;
+    height: auto;
+}
+
+.winnername-list label {
+    padding: 0.75rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: #164e44;
+    text-align: center;
+
+}
+.winnername-list span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+    padding: 0.75rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: #164e44;
+    overflow-wrap: anywhere;
+    text-align: center;
+    background-color: #f8f6ed;
+    border: 2px solid #8da970;
+    border-radius: 2rem;
+}
+
+/* GAME PAGE RULES */
+
+.game-screen {
+    position: relative;
+    width: 100vw;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.game-box {
+    position: absolute;
+
+    /* To make the box to be at the top left corner of the screen */
+    top: 0;
+    left: 0;
+
+    /* To make the box to fill the entire screen so that the obstacles do not disappear out of nowhere*/
+    width: 100%;
+    height: 100%;
+
+    /* Hide anything outside the game */
+    overflow: hidden;
+    z-index: 1;
+}
+
+.airplane,
+.bird,
+.kite,
+.balloon {
+    /* This to make the airplane and obstacles to be positioned relative to the background container */
+    position: absolute;
+    /* To make the images to be on top of the background and clouds*/
+    z-index: 5;
+}
+
+/* Airplane */
+
+.airplane {
+    width: 10%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 10%;
+    top: 45%;
+}
+
+/* Bird */
+
+.bird {
+    width: 4%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 65%;
+    top: 25%;
+}
+
+/* Kite */
+
+.kite {
+    width: 8%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 80%;
+    top: 45%;
+}
+
+/* Balloon */
+
+.balloon {
+    width: 15%;
+    /* Top and left values refer to the distance from the left and top edges of the background container to the left and top edges of the div */
+    left: 45%;
+    top: 15%;
+}
+
+/* To make the images to fit their containers (airplane and obstacles) */
+.airplane img,
+.bird img,
+.kite img,
+.balloon img {
+    width: 100%;
+}
+
+
+/* CLOUD CONTAINER */
+
+.clouds {
+    /* This to make the clouds to be positioned relative to the clouds container */
+    position: absolute;
+    inset: 0;
+    /* To make the parts of the cloud that go beyond the display to be hidden */
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ALL CLOUDS */
+
+.cloud {
+    /* This to make the clouds to be positioned relative to the clouds container */
+    position: absolute;
+    left: 100%;
+    height: auto;
+
+    animation: moveCloud 90s linear infinite;
+}
+
+/* INDIVIDUAL CLOUDS */
+
+.cloud-1 {
+    width: 15%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 10%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: 0s;
+}
+
+.cloud-2 {
+    width: 10%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 25%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -15s;
+}
+
+.cloud-3 {
+    width: 20%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 5%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -30s;
+}
+
+.cloud-4 {
+    width: 12%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 35%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -45s;
+}
+
+.cloud-5 {
+    width: 17%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 18%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -60s;
+}
+
+.cloud-6 {
+    width: 9%;
+    /* Top refer to the distance from the top edge of the cloud to the top edge of the div */
+    top: 42%;
+    /* This is to make the clouds to start moving at different times */
+    animation-delay: -75s;
+}
+
+/* This is to make the clouds to move (horizontally - X axis) */
+
+@keyframes moveCloud {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-120vw);
+    }
+}
+
+/* HILLS */
+
+.hills {
+    /* This to make the hills to be positioned relative to its container */
+    position: absolute;
+    /* To make the hills to be at the bottom of its container */
+    bottom: 0%;
+    left: 0;
+
+    width: 100%;
+    height: 28%;
+
+    background-image: url("../images/background/hills.png");
+    background-repeat: repeat-x;
+    background-position: left bottom;
+    background-size: 800px 100%;
+
+    /* Linear infinite animation to make the hills to move horizontally non-stop */
+    animation: moveHills 20s linear infinite;
+
+    z-index: 2;
+}
+
+/* This is to make the hills to move (horizontally - X axis) */
+@keyframes moveHills {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -800px;
+    }
+}
+
+
+/* GROUND */
+
+.ground {
+    /* This to make the ground to be positioned relative to its container */
+    position: absolute;
+    /* To make the ground to be at the bottom of its container */
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 10%;
+
+    background-color: #A8D5A2;
+    border-top: 4px solid #75B78A;
+
+    /* Linear infinite animation to make the ground to move horizontally non-stop */
+    animation: moveGround 100ms linear infinite;
+
+    z-index: 3;
+}
+
+/* This is to make the ground to move (horizontally - X axis) */
+@keyframes moveGround {
+    from {
+        background-position-x: 0;
+    }
+
+    to {
+        background-position-x: -70px;
+    }
+}
+
+/* CROP FIELD */
+
+/* This is just a copy of ground that will be used to make the crop appear */
+.crop-field {
+    position: absolute;
+    bottom: 0;
+    left: 100%;
+
+    width: 100%;
+    height: 10%;
+
+    background-color: #A8D5A2;
+    border-top: 4px solid #75B78A;
+
+    z-index: 4;
+}
+
+/* BROWN SOIL */
+
+/* After to create a new element inside the crop field only using CSS */
+.crop-field::after {
+    content: ""; /* This is necessary to make the element appear on screen */
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+
+    width: 80%;
+    height: 90%;
+
+    background-color: #B98C63;
+
+    border-radius: 100% 0 0 0; /* This makes only the left top corner rounded */
+
+    /* This to create the lines to make the brown area seem like a crop */
+    background-image: repeating-linear-gradient(
+        0deg, /* This is to make the lines to be vertical (0 degrees) */
+        /* Everything that comes now is to make the lines transparent, then brown, then darker brown, then transparent/faded again */
+        transparent 0px,
+        transparent 18px,
+        #956B4C 20px,
+        transparent 23px
+    );
+}
+
+/* CROP FIELD ARRIVAL */
+
+.crop-field.arrive {
+    animation: fieldArrives 4s linear forwards;
+}
+
+@keyframes fieldArrives {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: 0;
+    }
+}
+
+/* SEED */
+
+.seed {
+    position: absolute;
+    width: 2vw;
+    height: auto;
+
+    left: 20%;
+    top: 80%;
+
+    /* This is to make the seed to be hidden until the right moment */
+    visibility: hidden;
+    z-index: 15;
+}
+
+/* This will be used with JS to change the seed class to falling and then the animation will run to make the seed fall down to the crop field */
+.seed.falling {
+    visibility: visible;
+    animation: dropSeed 2s linear forwards;
+}
+
+.seed:nth-child(1) { animation-delay: 0s; }
+.seed:nth-child(2) { animation-delay: 0.5s; }
+.seed:nth-child(3) { animation-delay: 1s; }
+.seed:nth-child(4) { animation-delay: 1.5s; }
+.seed:nth-child(5) { animation-delay: 2s; }
+
+.airplane .seed {
+    width: 2vw;
+    max-width: 20px;
+    height: auto;
+}
+
+@keyframes dropSeed {
+    from {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+      90% {
+        opacity: 1;
+    }
+
+    to {
+        transform: translateY(90vh);
+        opacity: 0;
+    }
+}
+
+/* BUTTONS TO TEST THE CROP FIELD AND SEED */
+
+#testVictory {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}
+
+#testSeed {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+}
+
+#testVictoryScreen {
+    position: fixed;
+    top: 140px;
+    right: 20px;
+}
+
+#testGameOverScreen {
+    position: fixed;
+    top: 200px;
+    right: 20px;
+}
+
+/* VICTORY SCREEN */
+
+.victory-screen,
+.confirm-popup {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    z-index: 20;
+}
+
+.crop-plants {
+    position: absolute;
+    bottom: 0;
+    left: 20%;
+
+    width: 80%;
+    height: 90%;
+
+    z-index: 5;
+}
+
+.plant {
+    position: absolute;
+
+    width: 9%;
+    height: auto;
+
+    /* This is to make the plants to be hidden until the right moment */
+    transform: scale(0);
+    /* This is to make the plants to grow from the bottom center. It selects the exact area where the transformation should happen */
+    transform-origin: bottom center;
+}
+
+.plant-1 {
+    left: 3%;
+    bottom: 5%;
+}
+
+.plant-2 {
+    left: 15%;
+    bottom: 20%;
+}
+
+.plant-3 {
+    left: 27%;
+    bottom: 10%;
+}
+
+.plant-4 {
+    left: 39%;
+    bottom: 35%;
+}
+
+.plant-5 {
+    left: 51%;
+    bottom: 15%;
+}
+
+.plant-6 {
+    left: 63%;
+    bottom: 40%;
+}
+
+.plant-7 {
+    left: 75%;
+    bottom: 20%;
+}
+
+.plant-8 {
+    left: 87%;
+    bottom: 35%;
+}
+
+/* This will be used with JS to change the crop-plants class to grow and then the animation will run to make the plants grow */
+.crop-plants.grow .plant {
+    animation: growPlant 2s ease-out forwards;
+}
+
+@keyframes growPlant {
+    from {
+        /* This takes the original code that forces the plant to be hidden */
+        transform: scale(0);
+    }
+
+    to {
+        /* This is to make the plants to grow to their original size. 1=100% */
+        transform: scale(1);
+    }
+}
+
+/* This is to make the hills and ground to stop moving when the game is over. It uses classes that are changed using JS*/
+.background.stopped .hills,
+.background.stopped .ground {
+    animation-play-state: paused;
+}
+
+/* PLAYER LIVES */
+
+.lives {
+    position: absolute;
+    top: 3%;
+    left: 3%;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    z-index: 20;
+    /* To make the hearts to be unclickable */
+    pointer-events: none;
+}
+
+.heart {
+    width: clamp(25px, 3.5vw, 50px); /* Min, preferred, max width */
+}
+
+.life {
+    display: grid;
+}
+
+.life .heart {
+    grid-area: 1 / 1;
+}
