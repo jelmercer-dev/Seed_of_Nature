@@ -486,7 +486,8 @@ body {
 .playername-buttons {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: space-between;
+    gap: 1.25rem;
 }
 
 .playername-buttons button {
