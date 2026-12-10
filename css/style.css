@@ -116,6 +116,7 @@ body {
     margin: 0;
 }
 
+.startpage button,
 .home-button button,
 .confirm-buttons button {
     padding: 15px 90px;
@@ -127,6 +128,34 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+.startpage {
+    position: fixed;
+    top: 23%;
+    left: 28%;
+    padding: 2.5rem 3%;
+    width: 90vw;
+    max-width: 32.5rem;
+    min-height: 20rem;
+    background-color: #f0ebe9;
+    border: none;
+    border-radius: 1.25rem;
+
+}
+.startpage p {
+    font-family: "Galindo", sans-serif;
+    font-size: large;
+    color: #164e44;
+    text-align: center;
+}
+
+.startpage h1 {
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4375rem);
+    color: #164e44;
+    text-align: center;
+    margin-bottom: 0;
+}
+
 
 /* SETTINGS PAGE RULES */
 
@@ -141,6 +170,13 @@ body {
     border: none;
     border-radius: 1.25rem;
 
+}
+.settings p {
+    font-family: "Galindo", sans-serif;
+    font-size: large;
+    color: #164e44;
+    text-align: center;
+    margin-top: 20%;
 }
 
 .settings h1 {
@@ -200,6 +236,7 @@ body {
     font-size: 1.25rem;
 }
 
+#start-home-btn:hover,
 .home-button button:hover,
 #home-btn-settings:hover,
 .confirm-buttons button:hover {
