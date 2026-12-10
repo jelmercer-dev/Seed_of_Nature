@@ -29,8 +29,7 @@ function blink(objectID, speed_of_animation, duration) {
     if (visible) {
       image_to_blink.style.opacity = "0";
       visible = false;
-    }
-    else {
+    } else {
       image_to_blink.style.opacity = "1";
       visible = true;
     }
@@ -50,7 +49,7 @@ airplanePics = [
 
 airplaneSeedsPics = [
   "images/airplane/aligned-airplane-seeds-1.png",
-  "images/airplane/aligned-airplane-seeds-2.png"
+  "images/airplane/aligned-airplane-seeds-2.png",
 ];
 
 birdPics = [
@@ -159,6 +158,10 @@ const play_again_button = document.querySelector("#restart-btn");
 const home_victory_button = document.querySelector("#victory-home-btn");
 const play_again_game_over_button = document.querySelector("#playagain-btn");
 const home_game_over_button = document.querySelector("#exit-btn");
+const home_playername_button = document.querySelector("#home-btn-playername");
+const submit_name_button = document.querySelector("#submit-name-btn");
+const winner_home_button = document.querySelector("#winner-home-btn");
+const enter_name_button = document.querySelector("#enter-name-btn");
 
 /* SELECTION OF SCREENS */
 
@@ -169,6 +172,108 @@ const setting = document.querySelector("#settingspage");
 const start_home = document.querySelector("#start-home-page");
 const home_victory = document.querySelector("#victory-screen");
 const game_over = document.querySelector("#game-over-screen");
+const playername_screen = document.querySelector("#playername");
+const winners_popup = document.querySelector("#winners-popup");
+const player_input = document.querySelector("#player-input");
+const winner_title = document.querySelector("#winner-title");
+const winnername_list = document.querySelector("#winnername-list");
+const name_save_error = document.querySelector("#name-save-error");
+const winners_load_error = document.querySelector("#winners-load-error");
+
+// the list of winner names returned by the server.
+let winners = [];
+
+// Update the displayed winner slots from the winners array.
+function renderWinners() {
+  const slots = winnername_list.querySelectorAll("span");
+
+  slots.forEach((slot, index) => {
+    slot.textContent = winners[index] || "-";
+  });
+}
+
+// Load the shared winner list from the server.
+async function loadWinners() {
+  try {
+    const response = await fetch("/api/winners");
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error);
+    }
+
+    winners = data.winners;
+    renderWinners();
+  } catch (error) {
+    console.error("Failed to load winners:", error);
+    winners_load_error.hidden = false;
+  }
+}
+
+renderWinners();
+loadWinners();
+
+// Open the name-entry screen from the victory screen.
+enter_name_button.addEventListener("click", function () {
+  home_victory.classList.replace("active", "inactive");
+  playername_screen.classList.replace("inactive", "active");
+  player_input.focus();
+});
+
+// Return to the victory screen without saving a name.
+home_playername_button.addEventListener("click", function () {
+  playername_screen.classList.replace("active", "inactive");
+  home_victory.classList.replace("inactive", "active");
+});
+
+// Validate the entered name, save it, and show the winners screen.
+async function savePlayerName() {
+  const playerName = player_input.value.trim();
+  name_save_error.hidden = true;
+
+  if (!playerName) {
+    player_input.setCustomValidity("Please enter your name.");
+    player_input.reportValidity();
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/winners", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: playerName }),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error);
+    }
+
+    winners = data.winners;
+    renderWinners();
+    winners_load_error.hidden = true;
+    playername_screen.classList.replace("active", "inactive");
+    winners_popup.classList.replace("inactive", "active");
+    player_input.value = "";
+  } catch (error) {
+    console.error("Failed to save winner name:", error);
+    name_save_error.hidden = false;
+  }
+}
+
+player_input.addEventListener("input", function () {
+  player_input.setCustomValidity("");
+  name_save_error.hidden = true;
+});
+
+submit_name_button.addEventListener("click", savePlayerName);
+
+// Close the winners screen and return to the home page.
+winner_home_button.addEventListener("click", function () {
+  winners_popup.classList.replace("active", "inactive");
+  resetGame();
+  home_page.classList.replace("inactive", "active");
+});
 
 /* FIRST -> HOME */
 
@@ -245,7 +350,7 @@ function resetGame() {
   // Reset the crop field, the plants and the seed to their initial state
   cropField.classList.remove("arrive");
   // forEach is a method to loop through all elements
-  seeds.forEach(seed => seed.classList.remove("falling"));
+  seeds.forEach((seed) => seed.classList.remove("falling"));
   cropPlants.classList.remove("grow");
 
   // Restart the background animation
@@ -334,7 +439,6 @@ function cropFieldAnimation() {
   cropField.classList.add("arrive");
 }
 
-
 /* TEST DROP SEED BUTTON */
 
 const testSeed = document.getElementById("testSeed");
@@ -342,11 +446,10 @@ const seeds = document.querySelectorAll(".seed");
 
 // forEach is a method to loop through all elements
 function dropSeed() {
-    seeds.forEach(seed => {
-        seed.classList.add("falling");
-    });
+  seeds.forEach((seed) => {
+    seed.classList.add("falling");
+  });
 }
-
 
 /* VICTORY SCREEN */
 
@@ -366,7 +469,6 @@ function showVictory() {
 
   document.querySelector(".background").classList.add("stopped");
 }
-
 
 /* GAME OVER SCREEN */
 
@@ -464,6 +566,10 @@ const keys = {
 };
 
 function keyHit(e, isDown) {
+  if (currentWave === 0) {
+    return;
+  }
+
   switch (e.code) {
     case "ArrowUp":
     case "KeyW":
@@ -493,9 +599,12 @@ function keyHit(e, isDown) {
 
 document.addEventListener("keydown", (e) => keyHit(e, true));
 document.addEventListener("keyup", (e) => keyHit(e, false));
+
 window.addEventListener("blur", () => {
   keys.up = false;
   keys.down = false;
+  keys.left = false;
+  keys.right = false;
 });
 
 // Position reset for obstacles at the end of the wave
@@ -520,9 +629,7 @@ function resetBirdY() {
 
 function resetBalloonY() {
   balloon.dataset.hit = "false"; // Allow the balloon to hit again on its next pass.
-  currentWave === 3
-    ? (balloonY = -30)
-    : (balloonY = rand(topY + 20, bottomY - 20));
+  currentWave === 3 ? (balloonY = -30) : (balloonY = rand(topY + 10, bottomY));
 }
 
 function resetBalloonX() {
@@ -743,7 +850,7 @@ function wave3(dt) {
   if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
     currentWave = 0;
     cropFieldAnimation();
-    setTimeout(dropSeed, 3000); 
+    setTimeout(dropSeed, 3000);
     setTimeout(showVictory, 5000);
   }
 }
@@ -802,9 +909,7 @@ function updatePlane(dt) {
   kite.style.top = kiteY + "%";
   bird.style.left = birdX + "%";
   balloon.style.left = balloonX + "%";
-  if (currentWave === 3) {
-    balloon.style.top = balloonY + "%";
-  }
+  balloon.style.top = balloonY + "%";
 }
 
 function gameloop(currentTime) {

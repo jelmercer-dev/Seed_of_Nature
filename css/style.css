@@ -441,16 +441,30 @@ body {
 
 }
 
+.name-input h3 {
+    font-size: 1.25rem;
+    color: #50796a;
+    line-height: 1.5;
+    margin-top: 0;
+}
+
 .name-input p {
     font-size: 1.25rem;
     color: #50796a;
     line-height: 1.5;
     margin-top: 0;
-    margin-bottom: 2.5rem;
+}
+
+.name-input .api-error,
+.winnername .api-error {
+    color: #b00020;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 0.75rem 0;
 }
 
 .name-input input {
-    width: 72%;
+    width: 80%;
     height: 2.75rem;
     text-align:center;
     border-radius: 2rem;
