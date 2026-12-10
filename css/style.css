@@ -120,6 +120,7 @@ body {
 .home-button button,
 .confirm-buttons button {
     padding: 15px 90px;
+    font-family: "Galindo", sans-serif;
     background-color: #ffd35a;
     border: none;
     border-radius: 15px;
@@ -480,25 +481,23 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 100%;
-    gap: 4%;
-    margin-top: 3.5rem;
 }
 
 .playername-buttons button {
-    flex: 1;
-    min-width: 0;
+    min-width: 50%;
     min-height: 3.5rem;
-    padding: 0.75rem 1rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
     border-radius: 2rem;
     font-family: "Galindo", sans-serif;
-    font-size: clamp(0.9rem, 2vw, 1.25rem);
+    font-size: clamp(0.9rem, 2.5vw, 1.25rem);
     background-color: #ffd35a;
+    color: #164e44;
     border: none;
     font-weight: bold;
     cursor: pointer;
 }
-
+#winner-home-btn:hover,
 #home-btn-playername:hover,
 #submit-name-btn:hover {
     background-color: #b0b5c7;
@@ -538,13 +537,12 @@ body {
 }
 
 .winnername-list {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.9375rem;
+    /* position: relative; */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 1rem;
     margin-top: 2rem;
-    padding: 3.5rem 1.5rem 2rem;
+    padding: 1.5rem 1.5rem 2rem;
     background-color: #edf2df;
     border: 2px solid #b5c59d;
     border-radius: 2rem;
@@ -558,6 +556,14 @@ body {
     height: auto;
 }
 
+.winnername-list label {
+    padding: 0.75rem;
+    font-family: "Galindo", sans-serif;
+    font-size: clamp(0.9rem, 2vw, 1.2rem);
+    color: #164e44;
+    text-align: center;
+
+}
 .winnername-list span {
     display: flex;
     align-items: center;
