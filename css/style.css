@@ -260,8 +260,14 @@ body {
 }
 
 #keys,
-.obstacles-instructions,
 #airplane-seeds-instructions {
+    height: 12.5rem;
+    flex-shrink: 0;
+    object-fit: contain;
+    max-width: 70%;
+}
+
+.obstacles-instructions {
     height: 12.5rem;
     flex-shrink: 0;
     object-fit: contain;
