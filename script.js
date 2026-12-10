@@ -6,7 +6,7 @@ function animate(objectID, all_frames, speed_of_animation) {
   /* Frame set to 0 to start the animation from the first image in the array */
   let frame = 0;
 
-  /* This is also outside of the return to fix the issue that when the page is reloaded, for a moment the images are not available */
+  /* This is outside of the return make the images available as soon as the function is called */
   image_to_animate.src = all_frames[frame];
 
   /* The setInterval function is used to create a loop that updates the image source at the specified speed */
@@ -351,12 +351,13 @@ function resetGame() {
   cropField.classList.remove("arrive");
   // forEach is a method to loop through all elements
   seeds.forEach((seed) => seed.classList.remove("falling"));
+
   cropPlants.classList.remove("grow");
 
   // Restart the background animation
   document.querySelector(".background").classList.remove("stopped");
 
-  // SAFWAN AND DENYS - RESET THE GAME STATE VARIABLES HERE
+  // RESET THE GAME STATE VARIABLES
   planeX = 4;
   planeY = 45;
   kiteY = 100;
