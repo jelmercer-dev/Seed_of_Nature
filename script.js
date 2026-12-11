@@ -42,40 +42,40 @@ function blink(objectID, speed_of_animation, duration) {
   }, duration);
 }
 
-airplanePics = [
+const airplanePics = [
   "images/airplane/airplane_propeller_1.png",
   "images/airplane/airplane_propeller_2.png",
 ];
 
-airplaneSeedsPics = [
+const airplaneSeedsPics = [
   "images/airplane/airplane-growth-1.png",
   "images/airplane/airplane-growth-2.png",
   "images/airplane/airplane-growth-3.png",
   "images/airplane/airplane-growth-4.png",
 ];
 
-birdPics = [
+const birdPics = [
   "images/bird/bird_wing_down.png",
   "images/bird/bird_wing_middle.png",
   "images/bird/bird_wing_up.png",
   "images/bird/bird_wing_middle.png",
 ];
 
-kitePics = [
+const kitePics = [
   "images/kite/kite_sway_left.png",
   "images/kite/kite_center.png",
   "images/kite/kite_sway_right.png",
   "images/kite/kite_center.png",
 ];
 
-balloonPics = [
+const balloonPics = [
   "images/balloon/balloon_sway_left.png",
   "images/balloon/balloon_center.png",
   "images/balloon/balloon_sway_right.png",
   "images/balloon/balloon_center.png",
 ];
 
-keyPics = ["images/keys/arrow-keys.png", "images/keys/wasd.png"];
+const keyPics = ["images/keys/arrow-keys.png", "images/keys/wasd.png"];
 
 animate("airplane-game", airplanePics, 150);
 animate("airplane-seeds-instructions", airplaneSeedsPics, 300);
