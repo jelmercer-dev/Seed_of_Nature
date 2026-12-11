@@ -881,8 +881,9 @@ function updatePlane(dt) {
     }
   }
 
-
-
+  if (planeY <= topY) {
+    planeY = topY;
+  }
 
   if (planeY >= bottomY) {
     planeY = bottomY;
