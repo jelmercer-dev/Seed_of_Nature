@@ -569,7 +569,7 @@ const keys = {
 };
 
 function keyHit(e, isDown) {
-  if (currentWave === 0) {
+  if (currentWave === 0 && isDown) {
     return;
   }
 
@@ -863,25 +863,26 @@ const target_ms = 1000 / 60;
 let last_time = null;
 
 function updatePlane(dt) {
-  if (keys.up && !keys.down) {
-    planeY -= Yspeed * dt;
+  if (currentWave !== 0) {
+    if (keys.up && !keys.down) {
+      planeY -= Yspeed * dt;
+    }
+
+    if (keys.down && !keys.up) {
+      planeY += Yspeed * dt;
+    }
+
+    if (keys.left && !keys.right) {
+      planeX -= Xspeed * dt;
+    }
+
+    if (keys.right && !keys.left) {
+      planeX += Xspeed * dt;
+    }
   }
 
-  if (keys.down && !keys.up) {
-    planeY += Yspeed * dt;
-  }
 
-  if (keys.left && !keys.right) {
-    planeX -= Xspeed * dt;
-  }
 
-  if (keys.right && !keys.left) {
-    planeX += Xspeed * dt;
-  }
-
-  if (planeY <= topY) {
-    planeY = topY;
-  }
 
   if (planeY >= bottomY) {
     planeY = bottomY;
