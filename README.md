@@ -2,7 +2,7 @@
 
 ## Project description
 
-**Seed of Nature** is a browser-based flying game created as a Software Engineering 2 team project. 
+**Seed of Nature** is a 2D browser-based flying game created as a Software Engineering 2 team project. 
 
 The player controls an airplane and travels through the sky while avoiding different obstacles.
 
@@ -67,7 +67,7 @@ Our goal is to create a game that is simple to learn but challenging to complete
 
 - Git and GitHub
 - Trello
-- Excel
+- Google Sheets
 
 ## Instructions for running the application
 
