@@ -345,6 +345,10 @@ play_button.addEventListener("click", function () {
   instructions.classList.add("inactive");
   game.classList.remove("inactive");
   game.classList.add("active");
+  
+
+  //Hide the cursor when the game starts
+  document.body.style.cursor = "none";
 });
 
 /* Needed this before the play again actions to reset the game state when the player chooses to play again. */
@@ -395,6 +399,9 @@ play_again_button.addEventListener("click", function () {
 
   game.classList.remove("inactive");
   game.classList.add("active");
+
+  //Hide the cursor when the game starts
+  document.body.style.cursor = "none";
 });
 
 /* VICTORY -> HOME */
@@ -419,6 +426,9 @@ play_again_game_over_button.addEventListener("click", function () {
 
   game.classList.remove("inactive");
   game.classList.add("active");
+
+  //Hide the cursor when the game starts
+  document.body.style.cursor = "none";
 });
 
 /* GAME OVER -> HOME */
@@ -471,6 +481,9 @@ function showVictory() {
   cropPlants.classList.add("grow");
 
   document.querySelector(".background").classList.add("stopped");
+
+  // appear the cursor when the game is over
+  document.body.style.cursor = "default";
 }
 
 /* GAME OVER SCREEN */
@@ -487,6 +500,9 @@ function showGameOver() {
   gameOverScreen.classList.add("active");
 
   document.querySelector(".background").classList.add("stopped");
+
+  // appear the cursor when the game is over
+  document.body.style.cursor = "default";
 }
 
 // Randomizer
