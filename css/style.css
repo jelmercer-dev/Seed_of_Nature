@@ -54,12 +54,11 @@ body {
     z-index: 1;
     height: 100dvh;
     box-sizing: border-box;
-
     place-items: center;
     place-content: center;
     overflow: hidden;
 }
-
+/* HOME PAGE RULES FOR TEXT */
 .homepage h1,
 .victory-screen h1,
 .confirm-popup h1 {
@@ -104,7 +103,7 @@ body {
     color: #164e44;
     line-height: 1.1;
 }
-
+/* BUTTONS RULES FOR HOME PAGE AND CONFIRM POPUP */
 .home-button,
 .confirm-buttons {
     grid-column: 1;
@@ -115,7 +114,7 @@ body {
     gap: 1.25rem;
     margin: 0;
 }
-
+/* BUTTONS RULES */
 .startpage button,
 .home-button button,
 .confirm-buttons button {
@@ -129,10 +128,12 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+/* START PAGE RULES */
 .startpage {
     position: fixed;
-    top: 23%;
-    left: 28%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
     padding: 2.5rem 3%;
     width: 90vw;
     max-width: 32.5rem;
@@ -140,8 +141,8 @@ body {
     background-color: #f0ebe9;
     border: none;
     border-radius: 1.25rem;
-
 }
+/* START PAGE RULES FOR TEXT */
 .startpage p {
     font-family: "Galindo", sans-serif;
     font-size: large;
@@ -156,10 +157,7 @@ body {
     text-align: center;
     margin-bottom: 0;
 }
-
-
 /* SETTINGS PAGE RULES */
-
 .settings {
     padding: 2.5rem 5%;
     align-items: center;
@@ -170,8 +168,8 @@ body {
     background-color: #f0ebe9;
     border: none;
     border-radius: 1.25rem;
-
 }
+/* SETTINGS PAGE RULES FOR TEXT */
 .settings p {
     font-family: "Galindo", sans-serif;
     font-size: large;
@@ -198,12 +196,14 @@ body {
     font-weight: bold;
 }
 
+/* VOLUME CONTROL RULES */
 .volume-control {
     display: flex;
     align-items: center;
     gap: 0.9375rem;
     margin-top: 1.5625rem;
 }
+
 
 #volume {
     width: 100%;
@@ -237,6 +237,7 @@ body {
     font-size: 1.25rem;
 }
 
+/* BUTTON HOVER EFFECTS FOR START/HOME*/
 #start-home-btn:hover,
 .home-button button:hover,
 #home-btn-settings:hover,
@@ -258,7 +259,7 @@ body {
     color:#164e44;
     font-size: 1.25rem;
 }
-
+/* INSTRUCTIONS PAGE RULES FOR IMAGES */
 #keys,
 #airplane-seeds-instructions {
     height: 12.5rem;
@@ -266,13 +267,14 @@ body {
     object-fit: contain;
     max-width: 70%;
 }
-
+/* INSTRUCTIONS PAGE RULES FOR OBSTACLES IMAGES */
 .obstacles-instructions {
     height: 12.5rem;
     flex-shrink: 0;
     object-fit: contain;
     max-width: 100%;
 }
+/* INSTRUCTIONS PAGE RULES FOR TEXT */
 .steps h3 {
     font-family: "Galindo", sans-serif;
     color: #164e44;
@@ -290,7 +292,7 @@ body {
     line-height: 1.4;
     margin-top: 0.625rem;
 }
-
+/* INSTRUCTIONS PAGE RULES FOR STEPS */
 .steps {
     display: flex;
     justify-content: center;
@@ -298,7 +300,7 @@ body {
     flex-wrap: wrap;
     width: 90vw;
 }
-
+/* INSTRUCTIONS PAGE RULES FOR STEPS CONTAINERS */
 .steps > div {
     display: flex;
     flex-direction: column;
@@ -311,6 +313,7 @@ body {
     align-items: center;
 }
 
+/* INSTRUCTIONS PAGE RULES FOR OBSTACLES CONTAINERS */
 .steps .obstacles-instructions {
     display: flex;
     flex-direction: row;
@@ -324,6 +327,7 @@ body {
     flex-shrink: 0;
 }
 
+/* INSTRUCTIONS PAGE RULES FOR OBSTACLES IMAGES */
 .steps .obstacles-instructions img {
     width: 25%;
     height: 4.375rem;
@@ -339,7 +343,7 @@ body {
     box-sizing: border-box;
     margin-top: 1.875rem;
 }
-
+/* INSTRUCTIONS PAGE RULES FOR BUTTONS */
 .step-button button {
     font-family: "Galindo", sans-serif;
     width: 25%;
@@ -355,7 +359,7 @@ body {
     cursor: pointer;
 
 }
-
+/* BUTTON HOVER EFFECTS FOR PLAY/HOME */
 #play-btn:hover,
 #home-btn:hover {
     background-color: #b0b5c7;
@@ -365,7 +369,7 @@ body {
 #bird-instructions, #kite-instructions, #balloon-instructions {
     width: 25%;
 }
-
+/* EXIT POPUP RULES */
 .exit-popup {
     position: fixed;
     top: 23%;
@@ -378,7 +382,7 @@ body {
     background-color: #f0ebe9;
     border-radius: 1.25rem;
 }
-
+/* EXIT POPUP RULES FOR TEXT */
 .exit-popup h1 {
     font-family: "Galindo", sans-serif;
     font-size: clamp(2rem, 5vw, 3.4375rem);
@@ -387,6 +391,7 @@ body {
     margin-top: auto;
 }
 
+/* EXIT POPUP RULES FOR BUTTONS */
 .exit-buttons {    
     display: flex;
     justify-content: center;
@@ -407,13 +412,14 @@ body {
     font-size: 1.25rem;
 }
 
-
+/* BUTTON HOVER EFFECTS FOR CONTINUE/CONFIRM */
 #continue-btn:hover,
 #confirm-exit-btn:hover {
     background-color: #b0b5c7;
     color: #ffffff;
 }
 
+/* PLAYER NAME PAGE RULES */
 .playername {
     position: fixed;
     top: 50%;
@@ -430,7 +436,7 @@ body {
     font-family: "Galindo", sans-serif;
     color: #164e44;
 }
-
+/* PLAYER NAME PAGE RULES FOR TEXT */
 .playername h1 {
     font-family: "Galindo", sans-serif;
     font-size: clamp(2rem, 5vw, 3.4375rem);
@@ -439,15 +445,15 @@ body {
     margin-bottom: 0.5rem;
     text-align: center;
 }
-
+/* PLAYER NAME PAGE RULES FOR INPUT */
 .name-input {
     width: 100%;
     color: #164e44;
     text-align: center;
     font-size: 1.25rem;
-
 }
 
+/* PLAYER NAME PAGE RULES FOR INPUT TEXT */
 .name-input h3 {
     font-size: 1.25rem;
     color: #50796a;
@@ -455,6 +461,7 @@ body {
     margin-top: 0;
 }
 
+/* PLAYER NAME PAGE RULES FOR INPUT TEXT */
 .name-input p {
     font-size: 1.25rem;
     color: #50796a;
@@ -462,6 +469,7 @@ body {
     margin-top: 0;
 }
 
+/* PLAYER NAME PAGE RULES FOR ERROR MESSAGE */
 .name-input .api-error,
 .winnername .api-error {
     color: #b00020;
@@ -469,7 +477,7 @@ body {
     line-height: 1.4;
     margin: 0.75rem 0;
 }
-
+/* PLAYER NAME PAGE RULES FOR INPUT BOX */
 .name-input input {
     width: 80%;
     height: 2.75rem;
@@ -483,6 +491,7 @@ body {
     color: #164e44;
 }
 
+/* PLAYER NAME PAGE RULES FOR BUTTONS */
 .playername-buttons {
     display: flex;
     justify-content: center;
@@ -490,6 +499,7 @@ body {
     gap: 1.25rem;
 }
 
+/* PLAYER NAME PAGE RULES FOR BUTTONS */
 .playername-buttons button {
     min-width: 50%;
     min-height: 3.5rem;
@@ -504,6 +514,8 @@ body {
     font-weight: bold;
     cursor: pointer;
 }
+
+/* PLAYER NAME PAGE RULES FOR BUTTONS HOVER EFFECTS */
 #winner-home-btn:hover,
 #home-btn-playername:hover,
 #submit-name-btn:hover {
@@ -511,6 +523,7 @@ body {
     color: #ffffff;
 }
 
+/* WINNER NAME PAGE RULES */ 
 .winnername {
     position: fixed;
     top: 50%;
@@ -525,7 +538,7 @@ body {
     border: 1px solid #d5ddcf;
     border-radius: 2rem;
 }
-
+/* WINNER NAME PAGE RULES FOR TEXT */
 .winnername h1 {
     font-family: "Galindo", sans-serif;
     font-size: clamp(2rem, 5vw, 3.4375rem);
@@ -533,7 +546,7 @@ body {
     margin-top: 0;
     margin-bottom: 0.5rem;
 }
-
+/* WINNER NAME PAGE RULES FOR TEXT */
 .winnername p {
     font-family: "Galindo", sans-serif;
     font-size: 1.25rem;
@@ -542,7 +555,7 @@ body {
     margin-top: 0;
     margin-bottom: 3rem;
 }
-
+/*  WINNER NAME PAGE RULES FOR LIST OF WINNERS */
 .winnername-list {
     /* position: relative; */
     display: grid;
@@ -554,7 +567,7 @@ body {
     border: 2px solid #b5c59d;
     border-radius: 2rem;
 }
-
+/* WINNER NAME PAGE RULES FOR LIST OF WINNERS LABELS */
 .golden-cup {
     position: absolute;
     top: 2rem;
@@ -562,15 +575,14 @@ body {
     width: 25%;
     height: auto;
 }
-
 .winnername-list label {
     padding: 0.75rem;
     font-family: "Galindo", sans-serif;
     font-size: clamp(0.9rem, 2vw, 1.2rem);
     color: #164e44;
     text-align: center;
-
 }
+/* WINNER NAME PAGE RULES FOR LIST OF WINNERS NAMES */
 .winnername-list span {
     display: flex;
     align-items: center;
