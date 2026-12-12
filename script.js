@@ -106,7 +106,7 @@ const bgMusic = new Audio("music/bgm.mp3");
 bgMusic.loop = true;
 bgMusic.volume = 0.5;
 
-// Key Manipulation and game vars
+// Variables
 const Xspeed = 0.4;
 const Yspeed = 0.8;
 const kiteSpeed = 0.5;
@@ -118,6 +118,7 @@ const topY = 0;
 const leftX = topY;
 const rightX = bottomY;
 
+// Initial positions of the airplane and obstacles
 let planeX = 4;
 let planeY = 45;
 
@@ -577,6 +578,7 @@ function checkCollisions() {
   }
 }
 
+// Dictionary to track the state of each key (pressed or not pressed)
 const keys = {
   up: false,
   down: false,
@@ -616,9 +618,11 @@ function keyHit(e, isDown) {
   }
 }
 
+// Add event listener when someone presses or leaves a key
 document.addEventListener("keydown", (e) => keyHit(e, true));
 document.addEventListener("keyup", (e) => keyHit(e, false));
 
+// Runs when the window loses focus (let's say user switches to another tab)
 window.addEventListener("blur", () => {
   keys.up = false;
   keys.down = false;
@@ -632,11 +636,14 @@ function resetObstacles() {
   birdX = 100;
   kiteY = 100;
 }
+
+// Restting the kite's horizontal position matching the plane's position
 function resetKiteX() {
   kite.dataset.hit = "false"; // Allow the kite to hit again on its next pass.
   kite.style.left = planeX + "%";
 }
 
+// Resetting bird's vertical position depending on the wave so either comes at the plane or comes randomly
 function resetBirdY() {
   bird.dataset.hit = "false"; // Allow the bird to hit again on its next pass.
   if (currentWave !== 3) {
@@ -646,19 +653,22 @@ function resetBirdY() {
   }
 }
 
+// Resetting balloon's vertical position depending on the wave so either comes from the top or from right towards the opposite
 function resetBalloonY() {
   balloon.dataset.hit = "false"; // Allow the balloon to hit again on its next pass.
   currentWave === 3 ? (balloonY = -30) : (balloonY = rand(topY + 10, bottomY));
 }
 
+// Resetting balloon's horizontal position depending on the wave
 function resetBalloonX() {
   currentWave === 3
     ? (balloonX = rand(obstacle_left_x + 35, obstacle_right_x - 35))
     : (balloonX = 100);
 }
 
-// Mover
-
+// Movers
+// Multiplier is to increase or decrease speed according to our waves
+// dt is how much slow a device is compared to 60fps generation time, so if it's 3 times slow we increase speed by 3 times. (Works the same for faster devices, would make the speed slower for faster devices as the ratio would become < 1)
 function moveBird(dt, multiplier) {
   birdX -= birdSpeed * multiplier * dt;
 }
@@ -667,6 +677,7 @@ function moveKite(dt, multiplier) {
   kiteY -= kiteSpeed * multiplier * dt;
 }
 
+// As the balloon's movement pattern changes according to wave
 function moveBalloon(dt, multiplier) {
   currentWave === 3
     ? (balloonY += balloonSpeed * multiplier * dt)
@@ -674,7 +685,7 @@ function moveBalloon(dt, multiplier) {
 }
 
 // Waves
-
+// Simple if statement structure with boolean flags to trigger abstracted functions necessary for the obstacles to move as per the wave demands
 function wave1(dt) {
   if (isBirdMoving === false) {
     resetBirdY();
@@ -866,19 +877,21 @@ function wave3(dt) {
     }
   }
 
+  // Current Wave 0 means the user won
   if (birdRepeat === 3 && kiteRepeat === 3 && balloonRepeat === 3) {
     currentWave = 0;
     cropFieldAnimation();
-    setTimeout(dropSeed, 3000);
+    setTimeout(dropSeed, 3000); // Added delay before calling the function with setTimeout
     setTimeout(showVictory, 5000);
   }
 }
 
 // Frame manipulation and game engine
-const target_ms = 1000 / 60;
+const target_ms = 1000 / 60; // time for each frame in 60fps
 let last_time = null;
 
-function updatePlane(dt) {
+// Main game logic which triggers movement, checks boundaries and runs waves
+function gameRun(dt) {
   if (currentWave !== 0) {
     if (keys.up && !keys.down) {
       planeY -= Yspeed * dt;
@@ -925,6 +938,7 @@ function updatePlane(dt) {
       break;
   }
 
+  // Assigning positions to the css properties for objects to move
   airplane.style.top = planeY + "%";
   airplane.style.left = planeX + "%";
   kite.style.top = kiteY + "%";
@@ -933,22 +947,28 @@ function updatePlane(dt) {
   balloon.style.top = balloonY + "%";
 }
 
+// Main game loop runner which passes the speed balancing variable to keep the game running consistently across all types of configurations
 function gameloop(currentTime) {
   if (last_time === null) {
-    last_time = currentTime;
+    last_time = currentTime; 
+    // Assigning first frame load time as last load time as it is the first frame and the time gap still remains unknown
+    
   }
 
-  let dt = (currentTime - last_time) / target_ms;
-  dt = Math.min(dt, 3);
+  // Nothing happens on the first frame load as the time gap is still 0 but just after the second frame load, 
+  // the first frame load time would be last time and the current frame loading time stamp would be current time
+  let dt = (currentTime - last_time) / target_ms; // The ratio between each frame loading time and 60 fps frame loading time would give us how much slow/fast user's device is. (i.e. 20fps would need 3x time so dt=3, 120 fps would take 1/2 x time to load a frame so dt=1/2)
+  dt = Math.min(dt, 3); // Ceiling for maximum dt to be 3. If dt is allowed to be any number and somehow the user's device stops a frame load for too much time making dt>3, then the objects would teleport quickly instead of moving slowly, so the consistency is from 20fps devices to maximum
 
-  last_time = currentTime;
+  last_time = currentTime; // After logic is run, we set the current time to be the last time to determine the next time gap
 
+  // Running the game logic when the game is active.
   if (game.classList.contains("active")) {
-    updatePlane(dt);
+    gameRun(dt);
     checkCollisions();
   }
 
-  requestAnimationFrame(gameloop);
+  requestAnimationFrame(gameloop); // Passes the time stamp of starting of a frame loading
 }
 
 requestAnimationFrame(gameloop);
