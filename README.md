@@ -141,7 +141,7 @@ Winner names are stored in `winners.json`.
 
 - **Denys Khliustin:** Server-side functionality, winner data storage, testing and gameplay logic.
 
-- **Safwan MD Solaiman:** Gameplay development, obstacle behavior, performance optimization and testing. 
+- **Safwan MD Solaiman:** Gameplay development, obstacle behavior, performance optimization and testing. ![JavaScript](https://img.shields.io/badge/javascript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)
 
 All team members worked together on game design, development, integration, and code review.
 
