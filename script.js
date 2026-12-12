@@ -197,6 +197,7 @@ function renderWinners() {
 
 // Load the shared winner list from the server.
 async function loadWinners() {
+// Send the name to the server and update the winners screen
   try {
     const response = await fetch("/api/winners");
     const data = await response.json();
@@ -234,6 +235,7 @@ async function savePlayerName() {
   const playerName = player_input.value.trim();
   name_save_error.hidden = true;
 
+// Prompt the player to enter a name before starting the game if he tried to proceed without one.
   if (!playerName) {
     player_input.setCustomValidity("Please enter your name.");
     player_input.reportValidity();
@@ -264,6 +266,7 @@ async function savePlayerName() {
   }
 }
 
+// Clear the validation message and error text once the player starts typing.
 player_input.addEventListener("input", function () {
   player_input.setCustomValidity("");
   name_save_error.hidden = true;
@@ -519,6 +522,7 @@ function checkCollisions() {
   let airplane_percentX = airplaneRect.width * 0.1;
   let airplane_percentY = airplaneRect.height * 0.3;
 
+// Shrink the airplane hitbox by the X and Y percentage offsets
   airplaneRect = {
     left: airplaneRect.left + airplane_percentX,
     right: airplaneRect.right - airplane_percentX,
@@ -526,6 +530,7 @@ function checkCollisions() {
     bottom: airplaneRect.bottom - airplane_percentY,
   };
 
+// Check each obstacle against the custom airplane hitbox
   for (const obstacle of obstacles) {
     if (obstacle.dataset.hit === "true") {
       continue;
@@ -535,6 +540,7 @@ function checkCollisions() {
     let obstacle_percentX = 0;
     let obstacle_percentY = 0;
 
+// Apply custom hitbox offsets for each obstacle type.
     if (obstacle === kite) {
       obstacle_percentX = obstacleBounds.width * 0.25;
       obstacle_percentY = obstacleBounds.height * 0;
@@ -554,6 +560,7 @@ function checkCollisions() {
     ) {
       obstacle.dataset.hit = "true";
 
+      // Remove one heart after a hit and end the game if no lives remain
       if (heartsRemaining > 0) {
         const life = lives[lives.length - heartsRemaining];
         life
@@ -586,6 +593,7 @@ const keys = {
   right: false,
 };
 
+// Read movement keys and block movement after the player wins
 function keyHit(e, isDown) {
   if (currentWave === 0 && isDown) {
     return;
