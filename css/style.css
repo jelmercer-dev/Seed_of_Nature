@@ -369,55 +369,6 @@ body {
 #bird-instructions, #kite-instructions, #balloon-instructions {
     width: 25%;
 }
-/* EXIT POPUP RULES */
-.exit-popup {
-    position: fixed;
-    top: 23%;
-    left: 28%;
-    padding: 2.5rem 5%;
-    align-content: center;
-    width: 90vw;
-    max-width: 32.5rem;
-    min-height: 25rem;
-    background-color: #f0ebe9;
-    border-radius: 1.25rem;
-}
-/* EXIT POPUP RULES FOR TEXT */
-.exit-popup h1 {
-    font-family: "Galindo", sans-serif;
-    font-size: clamp(2rem, 5vw, 3.4375rem);
-    color: #164e44;
-    text-align: center;
-    margin-top: auto;
-}
-
-/* EXIT POPUP RULES FOR BUTTONS */
-.exit-buttons {    
-    display: flex;
-    justify-content: center;
-    margin-top: 3.125rem;
-    width: 100%;
-    gap: 4%
-
-}
-
-.exit-buttons button {
-    width: 50%;
-    min-height: 3.75rem;
-    background-color: #ffd35a;
-    border: none;
-    border-radius: 1.25rem;
-    color: #164e44;
-    font-weight: bold;
-    font-size: 1.25rem;
-}
-
-/* BUTTON HOVER EFFECTS FOR CONTINUE/CONFIRM */
-#continue-btn:hover,
-#confirm-exit-btn:hover {
-    background-color: #b0b5c7;
-    color: #ffffff;
-}
 
 /* PLAYER NAME PAGE RULES */
 .playername {
