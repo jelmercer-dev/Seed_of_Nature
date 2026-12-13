@@ -133,6 +133,7 @@ body {
     position: fixed;
     top: 50%;
     left: 50%;
+    /* Transform is used to center the start page on the screen. Translate -50%, -50% is used to center the element */
     transform: translate(-50%, -50%);
     padding: 2.5rem 3%;
     width: 90vw;
@@ -203,7 +204,6 @@ body {
     gap: 0.9375rem;
     margin-top: 1.5625rem;
 }
-
 
 #volume {
     width: 100%;
@@ -474,7 +474,7 @@ body {
     color: #ffffff;
 }
 
-/* WINNER NAME PAGE RULES */ 
+/* WINNER NAME PAGE RULES */
 .winnername {
     position: fixed;
     top: 50%;
@@ -729,7 +729,9 @@ body {
     height: 28%;
 
     background-image: url("../images/background/hills.png");
+    /* This is to make the hills to repeat horizontally */
     background-repeat: repeat-x;
+    /* This is to make the hills to be positioned at the bottom left corner of its container */
     background-position: left bottom;
     background-size: 800px 100%;
 
@@ -890,32 +892,6 @@ body {
         transform: translateY(90vh);
         opacity: 0;
     }
-}
-
-/* BUTTONS TO TEST THE CROP FIELD AND SEED */
-
-#testVictory {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-}
-
-#testSeed {
-    position: fixed;
-    top: 80px;
-    right: 20px;
-}
-
-#testVictoryScreen {
-    position: fixed;
-    top: 140px;
-    right: 20px;
-}
-
-#testGameOverScreen {
-    position: fixed;
-    top: 200px;
-    right: 20px;
 }
 
 /* VICTORY SCREEN */
