@@ -6,7 +6,7 @@ function animate(objectID, all_frames, speed_of_animation) {
   /* Frame set to 0 to start the animation from the first image in the array */
   let frame = 0;
 
-  /* This is outside of the return make the images available as soon as the function is called */
+  /* This is outside of the return make the images available as soon as the function is called. This was changed here because we were having issues of the image not showing immediately before. */
   image_to_animate.src = all_frames[frame];
 
   /* The setInterval function is used to create a loop that updates the image source at the specified speed */
@@ -41,6 +41,8 @@ function blink(objectID, speed_of_animation, duration) {
     image_to_blink.style.opacity = "1";
   }, duration);
 }
+
+/* All the images used for the animations and the animations themselves after the iamges */
 
 const airplanePics = [
   "images/airplane/airplane_propeller_1.png",
@@ -232,6 +234,7 @@ home_playername_button.addEventListener("click", function () {
 
 // Validate the entered name, save it, and show the winners screen.
 async function savePlayerName() {
+  /* The trim() method is used to remove any white spaces */
   const playerName = player_input.value.trim();
   name_save_error.hidden = true;
 
@@ -447,18 +450,16 @@ home_game_over_button.addEventListener("click", function () {
   home_page.classList.add("active");
 });
 
-/* TEST VICTORY BUTTON */
+/* VICTORY */
 
-const testVictory = document.getElementById("testVictory");
 const cropField = document.getElementById("cropField");
 
 function cropFieldAnimation() {
   cropField.classList.add("arrive");
 }
 
-/* TEST DROP SEED BUTTON */
+/* DROP SEED */
 
-const testSeed = document.getElementById("testSeed");
 const seeds = document.querySelectorAll(".seed");
 
 // forEach is a method to loop through all elements
@@ -470,7 +471,6 @@ function dropSeed() {
 
 /* VICTORY SCREEN */
 
-const testVictoryScreen = document.getElementById("testVictoryScreen");
 const gameScreen = document.getElementById("game-screen");
 const victoryScreen = document.getElementById("victory-screen");
 const cropPlants = document.getElementById("cropPlants");
@@ -574,7 +574,7 @@ function checkCollisions() {
         if (heartsRemaining === 0) {
           showGameOver();
         }
-        // Added by Karo to make the airplane blink when it hits an obstacle, but only if there are still lives remaining.
+        // Makes the airplane blink when it hits an obstacle, but only if there are still lives remaining.
         else {
           blink("airplane-game", 150, 1500);
         }
@@ -958,12 +958,12 @@ function gameRun(dt) {
 // Main game loop runner which passes the speed balancing variable to keep the game running consistently across all types of configurations
 function gameloop(currentTime) {
   if (last_time === null) {
-    last_time = currentTime; 
+    last_time = currentTime;
     // Assigning first frame load time as last load time as it is the first frame and the time gap still remains unknown
-    
+
   }
 
-  // Nothing happens on the first frame load as the time gap is still 0 but just after the second frame load, 
+  // Nothing happens on the first frame load as the time gap is still 0 but just after the second frame load,
   // the first frame load time would be last time and the current frame loading time stamp would be current time
   let dt = (currentTime - last_time) / target_ms; // The ratio between each frame loading time and 60 fps frame loading time would give us how much slow/fast user's device is. (i.e. 20fps would need 3x time so dt=3, 120 fps would take 1/2 x time to load a frame so dt=1/2)
   dt = Math.min(dt, 3); // Ceiling for maximum dt to be 3. If dt is allowed to be any number and somehow the user's device stops a frame load for too much time making dt>3, then the objects would teleport quickly instead of moving slowly, so the consistency is from 20fps devices to maximum
