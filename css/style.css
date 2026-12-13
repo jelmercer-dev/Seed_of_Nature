@@ -862,7 +862,6 @@ body {
 
 /* This will be used with JS to change the seed class to falling and then the animation will run to make the seed fall down to the crop field */
 .seed.falling {
-    visibility: visible;
     animation: dropSeed 2s linear forwards;
 }
 
@@ -880,15 +879,17 @@ body {
 
 @keyframes dropSeed {
     from {
+        visibility: visible;
         transform: translateY(0);
         opacity: 1;
     }
 
-      90% {
+    90% {
         opacity: 1;
     }
 
     to {
+        visibility: visible;
         transform: translateY(90vh);
         opacity: 0;
     }
